@@ -1908,6 +1908,27 @@
     .ros-whoami-switch select { max-width: 160px; }
   }
 
+  /* ---- employee-friendly tweaks ---- */
+  #viewSchedule > .panel-title{margin-bottom:12px;padding:0 2px;}
+  @media (max-width:700px){ #viewSchedule > .panel-title{display:none;} }
+  .tb-filter-btn{display:none;}
+  @media (max-width:700px){
+    .tb-filter-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--ink);}
+    .toolbar.tb-collapsed select{display:none;}
+    .top-right{justify-content:space-between;width:100%;}
+  }
+  #confirmOverlay{z-index:10100;}
+  .cm-ov{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:10050;display:flex;align-items:flex-end;justify-content:center;}
+  @media(min-width:700px){.cm-ov{align-items:center;padding:20px;}}
+  .cm-box{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px 20px;box-shadow:0 24px 60px rgba(0,0,0,.3);}
+  @media(min-width:700px){.cm-box{border-radius:16px;}}
+  .cm-box h3{margin:0 0 4px;font-size:18px;} .cm-sub{margin:0 0 12px;font-size:13px;color:#667085;}
+  .cm-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eaecf0;}
+  .cm-who{flex:1;min-width:0;} .cm-who b{display:block;font-size:14.5px;} .cm-who small{color:#667085;font-size:12px;}
+  .cm-wa{background:#25d366;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer;}
+  .cm-wa.alt{background:#fff;color:#344054;border:1px solid #d0d5dd;}
+  .cm-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
+  .cm-pw{font:700 20px/1.2 ui-monospace,Menlo,monospace;background:#f2f4f7;border-radius:10px;padding:12px;text-align:center;margin:10px 0;user-select:all;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2118,6 +2139,172 @@
     .pay-plan-rows .ppr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   }
 </style>
+<style>
+  /* ===================== UX PASS — Dec 2026 ===================== */
+  a,button,select,summary,label,[role=button],[data-go]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+  button,summary,select,[data-go]{cursor:pointer;}
+  button:disabled{cursor:not-allowed;opacity:.6;}
+  /* every button answers a press straight away */
+  button:not(:disabled):active,.mobile-nav a:active,.sidebar-nav a:active,.more-tile:active,.ros-dc-wa:active,.ros-wa-btn:active{transform:scale(.97);filter:brightness(.95);}
+  button:focus-visible,a:focus-visible,summary:focus-visible,[data-go]:focus-visible{outline:2px solid var(--wine);outline-offset:2px;}
+  body:has(.overlay.open),body:has(.ros-modal-overlay:not(.ros-hidden)),body:has(.cm-ov),body:has(.more-ov.open){overflow:hidden;}
+  .overlay{z-index:100;} /* above the phone menu (90) so Save is never hidden */
+  /* saving indicator */
+  #saveBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:11000;pointer-events:none;opacity:0;transition:opacity .15s;overflow:hidden;}
+  #saveBar::after{content:'';position:absolute;inset:0;width:40%;background:var(--wine);animation:savebar 1s ease-in-out infinite;}
+  #saveBar.on{opacity:1;}
+  @keyframes savebar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+  button.is-saving{opacity:.65;cursor:progress;}
+  /* header lines up with the content below it */
+  header.top{padding-left:0;padding-right:0;}
+  #pageTitle{display:none;}
+  #userBadge .user-badge-avatar{border:0;}
+  .sidebar-nav a{min-height:40px;font-size:13.5px;}
+  /* cards that open something */
+  [data-go]{transition:box-shadow .15s,border-color .15s,background .15s;}
+  .stat[data-go]:hover{border-color:var(--line-strong);}
+  .dash-shoot-row[data-go]{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;}
+  .dash-shoot-row[data-go]:hover{background:var(--card-sunken);}
+  /* ledger and drive card buttons look like buttons */
+  .event-card-actions .btn-ghost,.drive-actions .btn-ghost{border:1px solid var(--line-strong);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 16px;min-height:36px;}
+  .event-card-actions .btn-danger-ghost{margin-left:auto;min-height:36px;}
+  .drive-actions{gap:8px;}
+  .row-expand-toggle{min-height:32px;font-size:12.5px;}
+  /* payments search */
+  .pay-toolbar input,.pay-toolbar select{font:inherit;font-size:13.5px;min-height:40px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background-color:var(--card);color:var(--ink);}
+  /* Crew Schedule uses the same colour and frame as the rest of the app */
+  #viewSchedule,#rosEventModalOverlay,#rosCrewModalOverlay{
+    --ros-accent:#8B3A50;--ros-accent-hover:#6F2D3F;--ros-accent-soft-bg:#FBF4F6;--ros-accent-soft-border:#E6CBD3;
+    --ros-font-sans:'Inter',sans-serif;
+  }
+  #viewSchedule{border:0;border-radius:0;background:transparent;overflow:visible;}
+  .ros-tabs{border:1px solid var(--line);border-radius:12px;padding:5px;gap:4px;margin-top:12px;}
+  .ros-tab-btn{border:0;border-radius:8px;padding:9px 16px;min-height:38px;white-space:nowrap;}
+  .ros-tab-btn:hover{background:var(--card-sunken);}
+  .ros-tab-btn.ros-active{background:var(--wine-tint);color:var(--wine-dark);border:0;}
+  .ros-content{padding-left:0;padding-right:0;}
+  .ros-act-btn{min-height:36px;padding:7px 14px;}
+  .ros-act-btn:hover{border-color:var(--wine);color:var(--wine);}
+  .ros-copy-actions button.primary{background:var(--wine);border-color:var(--wine);}
+  .ros-wa-btn,.ros-dc-wa{min-height:36px;display:inline-flex;align-items:center;}
+
+  /* "More" sheet */
+  .more-ov{position:fixed;inset:0;z-index:9000;background:rgba(16,24,40,.5);display:none;align-items:flex-end;}
+  .more-ov.open{display:flex;}
+  .more-sheet{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;}
+  .more-open .more-sheet{animation:moreup .18s ease-out;}
+  @keyframes moreup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+  .more-me{display:flex;align-items:center;gap:12px;padding:4px 2px 14px;}
+  .more-me b{display:block;font-size:16px;} .more-me small{color:var(--ink-soft);font-size:12.5px;}
+  .more-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--card-sunken);font-size:22px;line-height:1;color:var(--ink);}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;text-decoration:none;text-align:center;}
+  .more-tile svg{width:24px;height:24px;stroke:var(--wine);fill:none;stroke-width:1.8;}
+  .more-tile.on{background:var(--wine-tint);border-color:transparent;}
+  .more-out{width:100%;margin-top:14px;min-height:48px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);font:inherit;font-weight:600;font-size:15px;color:var(--danger);}
+  .mobile-nav .mn-more{border:0;background:none;font-family:inherit;}
+
+  @media (max-width:900px){
+    /* one slim bar instead of a 150px header on every page */
+    header.top{flex-direction:row;flex-wrap:nowrap;align-items:center;position:sticky;top:0;z-index:80;background:var(--paper);margin:0 -1rem 14px;padding:9px 1rem;}
+    .greet{flex:1;min-width:0;}
+    .greet-icon,.greet-sub{display:none;}
+    .welcome-heading,#pageTitle{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    body:not([data-view=dashboard]) .greet-row{display:none;}
+    body:not([data-view=dashboard]) #pageTitle{display:block;}
+    .top-right{width:auto;flex-wrap:nowrap;gap:10px;}
+    .sync-pill{flex:none;padding:5px 9px;}
+    .sync-ok .sync-text,.sync-busy .sync-text{display:none;}
+    .sync-ok,.sync-busy{border-color:transparent;background:none;padding:6px;}
+    .sync-error{max-width:46vw;}
+    #userBadge .user-badge-text,#userBadge .btn{display:none;}
+    #userBadge .user-badge-avatar{width:40px;height:40px;}
+    .view-panel>.panel-title h2,#eventLedgerSection>.panel-title h2,#driveRegistrySection>.panel-title h2{display:none;}
+    #driveRegistrySection>.panel-title>.btn{flex:1;}
+    #viewSchedule>.panel-title{display:none;}
+
+    .mobile-nav a,.mobile-nav .mn-more{flex:1 1 0;min-width:0;}
+    .mobile-nav a.mn-extra{display:none!important;}
+    .mobile-nav [data-view=dashboard]{order:1}.mobile-nav [data-view=schedule]{order:2}.mobile-nav [data-view=ledger]{order:3}.mobile-nav [data-view=calendar]{order:4}
+    .mobile-nav .mn-more{order:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;min-height:52px;border-radius:10px;font-size:10.5px;font-weight:600;color:var(--ink-soft);line-height:1.2;}
+    .mobile-nav .mn-more svg{width:20px;height:20px;fill:currentColor;}
+    .mobile-nav .mn-more.active{color:var(--wine);background:var(--wine-tint);}
+    .mobile-nav a{font-size:11px;}
+
+    /* pop-ups: Save is always on screen, however long the form */
+    .overlay{align-items:flex-end;padding:0;}
+    .modal{border-radius:18px 18px 0 0;}
+    #confirmOverlay{align-items:center;padding:20px;} #confirmOverlay .modal{border-radius:16px;}
+    .modal:not(.confirm-box)>.modal-actions{position:sticky;bottom:-16px;background:var(--card);margin:16px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2;}
+    .modal-actions .btn{flex:1;min-height:48px;}
+    .field input,.field select,.toolbar input,.toolbar select,.pay-toolbar input,.pay-toolbar select,.tb-filter-btn{min-height:46px;}
+    .status-select{min-height:36px;}
+    .event-card-actions .btn-sm,.drive-actions .btn-sm{min-height:44px;}
+    .event-card-actions .btn-ghost{flex:1;}
+    .row-expand-toggle{min-height:44px;padding-right:20px;}
+    .drive-name-link{min-height:36px;}
+    .ros-inline-link{display:inline-block;padding:13px 0;}
+    .ros-wa-btn,.ros-dc-wa,.ros-act-btn,.cm-wa{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+    .ros-tabs{position:sticky;top:58px;z-index:20;overflow-x:auto;scrollbar-width:none;padding:4px;}
+    .ros-tab-btn{flex:1 0 auto;min-height:44px;padding:8px 12px;font-size:13.5px;}
+    #viewSchedule .toolbar{flex-direction:row;align-items:center;flex-wrap:nowrap;}
+    #viewSchedule .toolbar-panel{padding:8px 10px;}
+    .dash-card a,a[data-goto]{padding:14px 0 14px 20px;margin:-14px 0;display:inline-block;}
+    #toastHost{bottom:calc(84px + env(safe-area-inset-bottom));}
+  }
+  @media (max-width:560px){ .stats{grid-template-columns:repeat(2,1fr);} }
+  @media (prefers-reduced-motion:reduce){ .more-open .more-sheet,#saveBar::after{animation:none;} }
+</style>
+<style>
+  /* ===================== WORK TO FINISH ===================== */
+  @media (min-width:1500px){ .content-inner,.content-area .wrap,.wrap{max-width:1500px;} .dash-grid{grid-template-columns:repeat(auto-fit,minmax(400px,1fr));} }
+  .wk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:22px;align-items:start;}
+  .wk.one{grid-template-columns:1fr;}
+  .wk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);overflow:hidden;}
+  .wk-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;}
+  .wk-head h2{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em;}
+  .wk-n{background:var(--wine);color:#fff;border-radius:20px;font-size:12px;font-weight:700;padding:2px 9px;}
+  .wk-sec{border-top:1px solid var(--line);padding:12px 20px 14px;}
+  .wk-sec h3{margin:0;font-size:13.5px;font-weight:700;display:flex;gap:8px;align-items:center;}
+  .wk-sec h3 span{color:var(--ink-muted);font-weight:600;}
+  .wk-why{margin:2px 0 6px;font-size:12.5px;color:var(--ink-soft);}
+  .wk-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);}
+  .wk-row:first-of-type{border-top:0;}
+  .wk-main{flex:1;min-width:0;}
+  .wk-main b{font-size:14px;font-weight:600;} .wk-main small{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:1px;}
+  .wk-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;background:var(--amber-tint);color:var(--amber);}
+  .wk-acts{display:flex;gap:6px;flex-shrink:0;}
+  .wk-b{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:7px 13px;border-radius:8px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;}
+  .wk-b:hover{background:var(--card-sunken);} .wk-b.go{background:var(--ok);border-color:var(--ok);color:#fff;} .wk-b.go:hover{filter:brightness(.92);}
+  .wk-more{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--wine-fg);padding:8px 0 0;min-height:36px;}
+  .wk-line{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .wk-line .wk-why{margin-bottom:0;}
+  .wk-day{display:flex;gap:12px;padding:10px 20px;border-top:1px solid var(--line);}
+  .wk-dt{width:46px;flex-shrink:0;text-align:center;border-radius:9px;background:var(--card-sunken);padding:5px 0;align-self:flex-start;}
+  .wk-dt b{display:block;font-size:17px;line-height:1.1;} .wk-dt i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;}
+  .wk-day.bad .wk-dt{background:var(--danger-tint);color:var(--danger);} .wk-day.bad .wk-dt i{color:var(--danger);}
+  .wk-day b.t{font-size:13.5px;} .wk-day small{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.45;} .wk-day small.r{color:var(--danger);font-weight:600;}
+  .cm-in{width:150px;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;}
+  .cm-ul{margin:8px 0 14px;padding-left:18px;line-height:1.6;font-size:14px;}
+  /* choose many in the ledger */
+  body.bulk .event-card{cursor:pointer;user-select:none;position:relative;}
+  body.bulk .event-card-actions{pointer-events:none;opacity:.35;} body.bulk .event-card .status-badge{visibility:hidden;}
+  body.bulk .event-card::after{content:'';position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;}
+  body.bulk .event-card.sel{outline:2px solid var(--wine);background:var(--wine-tint);}
+  body.bulk .event-card.sel::after{content:'\2713';background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  #bulkBar{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:95;display:none;align-items:center;gap:8px;background:#16181f;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35);}
+  body.bulk[data-view=ledger] #bulkBar{display:flex;} body.bulk .content-area{padding-bottom:150px;}
+  #bulkBar b{margin-right:6px;font-size:14px;white-space:nowrap;}
+  #bulkBar button{font:inherit;font-size:13px;font-weight:600;min-height:40px;border-radius:9px;border:1px solid #4a4e5c;background:transparent;color:#fff;padding:7px 13px;white-space:nowrap;}
+  #bulkBar button.go{background:var(--ok);border-color:var(--ok);} #bulkBar button:disabled{opacity:.4;}
+  @media (max-width:900px){
+    .wk{grid-template-columns:1fr;gap:12px;margin-bottom:14px;}
+    .wk-head{padding:14px 16px 10px;} .wk-sec{padding:12px 16px 14px;} .wk-day{padding:10px 16px;}
+    .wk-b{min-height:44px;} .wk-more{min-height:44px;}
+    .wk-row.stack{flex-wrap:wrap;} .wk-row.stack .wk-main{flex:1 0 100%;} .wk-row.stack .wk-acts{width:100%;} .wk-row.stack .wk-b{flex:1;justify-content:center;}
+    #bulkBar{left:8px;right:8px;transform:none;bottom:calc(76px + env(safe-area-inset-bottom));display:none;flex-wrap:wrap;} #bulkBar b{flex:1 0 100%;} #bulkBar button{flex:1;min-height:44px;padding:7px 6px;}
+  }
+</style>
 </head>
 
 <body>
@@ -2222,10 +2409,11 @@
     <div class="sidebar-foot" id="sidebarFoot"></div>
   </nav>
 
+  <div id="saveBar"></div>
   <nav class="mobile-nav" aria-label="Main navigation">
     <a href="#" data-view="dashboard" class="active">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-      Dashboard
+      Home
     </a>
     <a href="#" data-view="ledger">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
@@ -2272,6 +2460,7 @@
         <h1 class="welcome-heading" id="welcomeHeading">Welcome back</h1>
       </div>
       <p class="greet-sub" id="greetSub"></p>
+      <h1 id="pageTitle"></h1>
     </div>
     <div class="top-right">
       <div class="sync-pill" id="loadStatus"></div>
@@ -2279,11 +2468,12 @@
     </div>
   </header>
 
+  <div id="workRoot"></div>
   <div class="stats" id="statsRoot">
-    <div class="stat"><div class="label">Events on file</div><div class="value" id="statEvents">–</div><div class="cue cue-neutral" id="cueEvents"></div></div>
-    <div class="stat"><div class="label">Drives in use</div><div class="value" id="statDrives">–</div><div class="cue cue-neutral" id="cueDrives"></div></div>
-    <div class="stat"><div class="label">Storage used</div><div class="value" id="statUsed">–</div><div class="cue cue-neutral" id="cueUsed"></div></div>
-    <div class="stat"><div class="label">Storage free</div><div class="value" id="statFree">–</div><div class="cue cue-neutral" id="cueFree"></div></div>
+    <div class="stat" data-go="ledger" tabindex="0" role="button"><div class="label">Events on file</div><div class="value" id="statEvents">–</div><div class="cue cue-neutral" id="cueEvents"></div></div>
+    <div class="stat" data-go="drives" tabindex="0" role="button"><div class="label">Drives in use</div><div class="value" id="statDrives">–</div><div class="cue cue-neutral" id="cueDrives"></div></div>
+    <div class="stat" data-go="drives" tabindex="0" role="button"><div class="label">Storage used</div><div class="value" id="statUsed">–</div><div class="cue cue-neutral" id="cueUsed"></div></div>
+    <div class="stat" data-go="drives" tabindex="0" role="button"><div class="label">Storage free</div><div class="value" id="statFree">–</div><div class="cue cue-neutral" id="cueFree"></div></div>
   </div>
 
   <div id="viewDashboard" class="view-panel">
@@ -2306,6 +2496,7 @@
         <h2>Event ledger</h2>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-sm" id="btnScanDrive" style="display:none;">📀 Scan connected drive</button>
+          <button class="btn btn-sm" id="btnBulk" style="display:none;">Select many</button>
           <button class="btn btn-primary btn-sm" id="btnAddEvent">+ Add event</button>
         </div>
       </div>
@@ -2314,6 +2505,8 @@
           <input type="text" id="searchInput" placeholder="Search client or event name…">
           <select id="filterStatus">
             <option value="">All statuses</option>
+            <option value="__late">Late deliveries</option>
+            <option value="__nodate">Not delivered, no date</option>
             <option value="In Editing">In editing</option>
             <option value="Edited">Edited</option>
             <option value="Delivered">Delivered</option>
@@ -2764,6 +2957,26 @@ const SUPABASE_ANON_KEY = 'sb_publishable_NYgJGSw9tVVEJESMLZZ-WA_2JJdrai9';
 const RECORD_ID = 'main';           // single shared record everyone reads/writes
 const POLL_INTERVAL_MS = 15000;     // how often to pull remote changes
 
+// Shows a thin bar and dims the pressed button while something is being saved.
+const uxNet = { writes: 0, btn: null };
+(function(){
+  const real = window.fetch.bind(window);
+  window.fetch = async function(input, init){
+    const url = String((input && input.url) || input || '');
+    const method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isSave = url.includes('/rest/v1/') && method !== 'GET' && method !== 'HEAD';
+    if(!isSave) return real(input, init);
+    const btn = uxNet.btn; uxNet.writes++;
+    const bar = document.getElementById('saveBar'); if(bar) bar.classList.add('on');
+    if(btn) btn.classList.add('is-saving');
+    try{ return await real(input, init); }
+    finally{
+      uxNet.writes--;
+      if(btn) btn.classList.remove('is-saving');
+      if(uxNet.writes <= 0){ uxNet.writes = 0; uxNet.btn = null; if(bar) bar.classList.remove('on'); }
+    }
+  };
+})();
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let data = { events: [], drives: [] };
@@ -2909,6 +3122,7 @@ async function loadDashAlbums(){
 
 let consecutiveSyncFailures = 0;
 
+let lastDrawnSig = '';
 async function loadData(isBackgroundRefresh){
   if(!isBackgroundRefresh){ setStatus('Loading…'); renderSkeleton(); }
   try{
@@ -2929,6 +3143,10 @@ async function loadData(isBackgroundRefresh){
     // If someone genuinely needs a fresh registry, they add drives manually via "+ Add drive".
     data.drives = drivesRes.data.map(rowToDrive);
     data.events = eventsRes.data.map(rowToEvent);
+    // Redrawing closes open details and swallows clicks, so skip it when nothing changed.
+    const sig = JSON.stringify([new Date().toDateString(), data.drives, data.events, dashRoster, dashAlbums]);
+    const unchanged = isBackgroundRefresh && sig === lastDrawnSig;
+    lastDrawnSig = sig;
 
     consecutiveSyncFailures = 0;
     setStatus('Synced ' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}));
@@ -2937,7 +3155,7 @@ async function loadData(isBackgroundRefresh){
     // here and reported as "Offline", which is actively misleading — the data had
     // loaded fine. Surface render failures as what they are instead.
     try{
-      renderAll();
+      if(!unchanged) renderAll();
     }catch(renderErr){
       console.error('Render failed after a successful load:', renderErr);
       setStatus('Loaded, but something failed to display — try reloading the page', true);
@@ -3128,6 +3346,7 @@ function switchView(view, clickedLink){
     return switchView('dashboard');
   }
   document.getElementById('viewPayments').style.display = view === 'payments' ? '' : 'none';
+  (function(){ var sr = document.getElementById('statsRoot'); if(sr) sr.style.display = view === 'dashboard' ? '' : 'none'; const wr = document.getElementById('workRoot'); if(wr) wr.style.display = view === 'dashboard' ? '' : 'none'; })();
   document.getElementById('viewDashboard').style.display = view === 'dashboard' ? '' : 'none';
   document.getElementById('viewDrives').style.display = view === 'drives' ? '' : 'none';
   document.getElementById('viewLedger').style.display = view === 'ledger' ? '' : 'none';
@@ -3153,9 +3372,17 @@ function switchView(view, clickedLink){
   if(view === 'videos') renderVideos();
   if(view === 'enquiries') renderEnquiries();
   if(view === 'payments') renderPayments();
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth'});
+  window.scrollTo(0, 0);
+  if(window.uxViewChanged) window.uxViewChanged(view);
 }
+
+(function(){
+  const tb = document.querySelector('#eventLedgerSection .toolbar'); if(!tb) return;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tb-filter-btn'; btn.textContent = 'Filters & sorting \u25be';
+  tb.classList.add('tb-collapsed');
+  const search = tb.querySelector('#searchInput'); tb.insertBefore(btn, search.nextSibling);
+  btn.addEventListener('click', () => { const c = tb.classList.toggle('tb-collapsed'); btn.textContent = c ? 'Filters & sorting \u25be' : 'Hide filters \u25b4'; });
+})();
 
 document.querySelectorAll('.mobile-nav a[data-view]').forEach(a => {
   a.addEventListener('click', e => {
@@ -3285,6 +3512,9 @@ sb.auth.onAuthStateChange((event, session) => {
     return;
   }
   if(session && session.user){
+    // Supabase repeats this event whenever the tab is focused or the token is renewed.
+    // Same person, already inside: keep the page exactly as it is.
+    const alreadyIn = !!currentUser && currentUser.id === session.user.id && document.getElementById('appRoot').style.display !== 'none';
     if(session.user.user_metadata && session.user.user_metadata.must_change_password){
       // First login on a temporary/shared password — require a new one before entering the app.
       passwordChangeMode = 'forced';
@@ -3305,7 +3535,10 @@ sb.auth.onAuthStateChange((event, session) => {
       canMakeQuotations: !!(session.user.user_metadata && session.user.user_metadata.can_make_quotations)
     };
     renderUserBadge();
+    if(alreadyIn) return;
     showApp();
+    const enter = () => { if(window.uxStart) window.uxStart(); };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enter, { once:true }); else enter();
     loadData().then(startBackgroundSync);
     startIdleTimer();
   } else {
@@ -3387,7 +3620,7 @@ function canMakeQuotations(){ return isAdmin() || !!(currentUser && currentUser.
 // ===================== /AUTH =====================
 
 // ===================== IDLE AUTO-LOGOUT =====================
-const IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 const IDLE_WARNING_MS = 30 * 1000;      // warn 30 seconds before logout
 let idleTimer = null;
 let idleWarnTimer = null;
@@ -3444,7 +3677,7 @@ function scheduleIdle(msUntilLogout){
     const idleFor = Date.now() - sharedLastActivity();
     if(idleFor < IDLE_TIMEOUT_MS - 1000){ scheduleIdle(IDLE_TIMEOUT_MS - idleFor); return; }
     dismissIdleWarning();
-    toast("Signed out after 5 minutes of inactivity");
+    toast("Signed out after 30 minutes of inactivity");
     await sb.auth.signOut();
   }, msUntilLogout);
 }
@@ -3746,7 +3979,7 @@ function buildEventCardHTML(e, driveMap, search){
     </table>` : '';
   const initials = (e.client||'?').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || '?';
   const driveLabel = e.driveId && driveMap[e.driveId] ? driveMap[e.driveId] : null;
-  return `<article class="event-card">
+  return `<article class="event-card" data-ev="${e.id}">
     <div class="event-card-top">
       <div class="event-card-avatar">${initials}</div>
       <div class="event-card-headline">
@@ -3777,6 +4010,9 @@ function buildEventCardHTML(e, driveMap, search){
   </article>`;
 }
 
+function isLateDelivery(e){
+  return !!e.eventDate && e.status !== 'Delivered' && e.status !== 'Raw Deleted' && addDaysISO(e.eventDate.slice(0,10), DELIVERY_DAYS) < todayISO();
+}
 function renderTable(){
   const wrap = document.getElementById('tableWrap');
   const search = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -3793,7 +4029,8 @@ function renderTable(){
       || (e.client||'').toLowerCase().includes(search)
       || (e.eventName||'').toLowerCase().includes(search)
       || (Array.isArray(e.folders) && e.folders.some(f => (f.name||'').toLowerCase().includes(search)));
-    const matchesStatus = !statusFilter || e.status === statusFilter;
+    const matchesStatus = !statusFilter
+      || (statusFilter === '__late' ? isLateDelivery(e) : statusFilter === '__nodate' ? (!e.eventDate && e.status !== 'Delivered' && e.status !== 'Raw Deleted') : e.status === statusFilter);
     const matchesDrive = !driveFilter || e.driveId === driveFilter;
     const matchesEligible = !rawEligibleFilterActive || (!e.rawDeleted && e.deliveredDate && daysSince(e.deliveredDate) >= DELETE_BUFFER_DAYS);
     return matchesSearch && matchesStatus && matchesDrive && matchesEligible;
@@ -3821,6 +4058,7 @@ function renderTable(){
 
   const driveMap = Object.fromEntries(data.drives.map(d => [d.id, d.label]));
   const groups = groupEvents(rows, groupBy, driveMap);
+  const wasOpen = [...wrap.querySelectorAll('.row-expand-toggle.open[data-toggle-detail]')].map(b => b.getAttribute('data-toggle-detail'));
 
   if(groups){
     wrap.innerHTML = Array.from(groups.entries()).map(([groupLabel, groupRows]) => `
@@ -3861,6 +4099,7 @@ function renderTable(){
       row.style.display = isOpen ? 'none' : 'block';
       btn.classList.toggle('open', !isOpen);
     });
+    if(wasOpen.includes(btn.getAttribute('data-toggle-detail'))) btn.click();
   });
 }
 
@@ -3950,7 +4189,7 @@ async function renderEnquiries(){
 function drawEnquiries(){
   const body = document.getElementById('enquiriesBody');
   if(!body) return;
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
 
   if(!enquiriesData.length){
     body.innerHTML = `<div class="empty-state"><h3>No enquiries yet</h3><p>${isAdmin() ? 'Log your first enquiry to start tracking leads through to booking.' : 'Nothing logged yet.'}</p></div>`;
@@ -4067,7 +4306,7 @@ function wireEnquiryCards(){
       if(!x) return;
       const from = x.stage;
       x.stage = sel.value;
-      x.log = (x.log||[]).concat([{ date:new Date().toISOString().slice(0,10), text:`Stage: ${from} → ${x.stage}`, by:whoAmI() }]);
+      x.log = (x.log||[]).concat([{ date:todayISO(), text:`Stage: ${from} → ${x.stage}`, by:whoAmI() }]);
       if(!ENQ_OPEN.includes(x.stage)) x.nextFollowup = '';
       sel.disabled = true;
       await persistEnquiry(x);
@@ -4119,7 +4358,7 @@ const FOLLOWUP_OUTCOMES = [
 function openFollowupModal(x){
   if(!x) return;
   followupTarget = x;
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   document.getElementById('followupModalTitle').textContent = 'Follow-up — ' + x.client;
   const history = (x.log || []).slice().reverse();
   document.getElementById('followupModalBody').innerHTML = `
@@ -4161,7 +4400,7 @@ function openFollowupModal(x){
     const opt = outcomeEl.selectedOptions[0];
     const days = Number(opt.getAttribute('data-next')) || 0;
     const nextEl = document.getElementById('fu_next');
-    nextEl.value = days ? new Date(Date.now() + days*86400000).toISOString().slice(0,10) : '';
+    nextEl.value = days ? addDaysISO(todayISO(), days) : '';
     const map = { 'Meeting fixed':'Meeting', 'Sent quote':'Quote sent', 'Booked':'Booked', 'Not going ahead':'Lost' };
     if(map[opt.value]) document.getElementById('fu_stage').value = map[opt.value];
   }
@@ -4186,7 +4425,7 @@ document.getElementById('btnSaveFollowup').addEventListener('click', async () =>
 
   btn.disabled = true;
   x.log = (x.log || []).concat([{
-    date: new Date().toISOString().slice(0,10),
+    date: todayISO(),
     text: note ? `${outcome} — ${note}` : outcome,
     by: whoAmI()
   }]);
@@ -4320,7 +4559,7 @@ document.getElementById('btnSaveEnquiry').addEventListener('click', async () => 
 
 function exportEnquiries(){
   if(!enquiriesData.length){ toast('Nothing to export yet.'); return; }
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   const headers = ['Client','Source','Event type','Functions','First date','Venue','Stage',
                    'Budget','Quoted','Next follow-up','Lost reason','Notes'];
   const lines = [
@@ -4448,7 +4687,7 @@ async function renderVideos(){
 function drawVideos(){
   const body = document.getElementById('videosBody');
   if(!body) return;
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
 
   if(!videosData.length){
     body.innerHTML = `<div class="empty-state"><h3>No video deliverables yet</h3><p>${isAdmin() ? 'Add a reel, highlight film or long-form edit to start tracking it.' : 'Nothing added yet.'}</p></div>`;
@@ -4587,7 +4826,7 @@ function wireVideoCards(){
       if(!v) return;
       const fromStage = v.stage;
       v.stage = sel.value;
-      if(v.stage === 'Delivered' && !v.deliveredDate) v.deliveredDate = new Date().toISOString().slice(0,10);
+      if(v.stage === 'Delivered' && !v.deliveredDate) v.deliveredDate = todayISO();
       if(v.stage !== 'Delivered') v.deliveredDate = '';
       logVideo(v, v.stage === 'Delivered'
         ? `Delivered${v.editor ? ' — edited by ' + v.editor : ''}`
@@ -4797,7 +5036,7 @@ document.getElementById('btnSaveVideo').addEventListener('click', async () => {
   d.revisionRound = Number(document.getElementById('vid_revround').value) || 0;
   d.link = document.getElementById('vid_link').value.trim();
   d.notes = document.getElementById('vid_notes').value.trim();
-  if(d.stage === 'Delivered' && !d.deliveredDate) d.deliveredDate = new Date().toISOString().slice(0,10);
+  if(d.stage === 'Delivered' && !d.deliveredDate) d.deliveredDate = todayISO();
 
   if(isNew){
     d.createdBy = d.createdBy || whoAmI();
@@ -4823,7 +5062,7 @@ document.getElementById('btnSaveVideo').addEventListener('click', async () => {
 });
 
 function exportVideoPendency(){
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   const rows = videosData.filter(v => v.stage !== 'Delivered')
     .sort((a,b) => {
       const aL = a.dueDate && a.dueDate < today, bL = b.dueDate && b.dueDate < today;
@@ -4937,7 +5176,7 @@ function drawAlbums(){
   // Mutually exclusive buckets so the figures sum to the total — "In studio"
   // previously overlapped "With client" and double-counted those albums.
   const total = albumsData.length;
-  const todayKey = new Date().toISOString().slice(0,10);
+  const todayKey = todayISO();
   const waiting = albumsData.filter(a => a.stage === 'Awaiting selection').length;
   const inStudio = albumsData.filter(a => ['Designing','Approved','Retouching','Sent to print'].includes(a.stage)).length;
   const withClient = albumsData.filter(a => a.stage === 'Sent for proofing' || a.stage === 'Revisions').length;
@@ -5020,7 +5259,7 @@ function wireAlbumCards(){
       if(!a) return;
       a.stage = sel.value;
       // Stamp the delivery date automatically the first time it reaches Delivered
-      if(a.stage === 'Delivered' && !a.deliveredDate) a.deliveredDate = new Date().toISOString().slice(0,10);
+      if(a.stage === 'Delivered' && !a.deliveredDate) a.deliveredDate = todayISO();
       if(a.stage !== 'Delivered') a.deliveredDate = '';
       sel.disabled = true;
       await persistAlbum(a);
@@ -5072,7 +5311,7 @@ function daysBetween(fromISO, toISO){
 }
 
 function buildAlbumPendencyRows(){
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   return albumsData
     .filter(a => a.stage !== 'Delivered')
     .sort((a,b) => {
@@ -5115,7 +5354,7 @@ function exportAlbumPendency(){
   const rows = buildAlbumPendencyRows();
   if(!rows.length){ toast('Nothing pending — every album is delivered.'); return; }
 
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   const overdue = rows.filter(r => r.daysOverdue > 0).length;
   const unassigned = rows.filter(r => r.designer === 'Unassigned').length;
   const chargeable = rows.filter(r => r.chargeable === 'YES').length;
@@ -5215,7 +5454,7 @@ document.getElementById('btnSaveAlbum').addEventListener('click', async () => {
   a.startDate = document.getElementById('alb_start').value || '';
   a.dueDate = document.getElementById('alb_due').value || '';
   a.notes = document.getElementById('alb_notes').value.trim();
-  if(a.stage === 'Delivered' && !a.deliveredDate) a.deliveredDate = new Date().toISOString().slice(0,10);
+  if(a.stage === 'Delivered' && !a.deliveredDate) a.deliveredDate = todayISO();
   await persistAlbum(a);
   const idx = albumsData.findIndex(x => x.id === a.id);
   if(idx >= 0) albumsData[idx] = a; else albumsData.unshift(a);
@@ -5266,7 +5505,7 @@ function buildCalendarGrid(cursor, opts){
   const year = cursor.getFullYear(), month = cursor.getMonth();
   const startPad = (new Date(year, month, 1).getDay() + 6) % 7;   // Monday-first
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const todayKey = new Date().toISOString().slice(0,10);
+  const todayKey = todayISO();
 
   const shoots = shootDaysByDate(opts.rosterEvents);
   const datedFest = {};
@@ -5340,7 +5579,7 @@ function renderDashboard(){
   }
 
   /* --- Upcoming shoots: flatten every event's days into one date-ordered list --- */
-  const todayKey = new Date().toISOString().slice(0,10);
+  const todayKey = todayISO();
   const upcoming = [];
   (dashRoster.events || []).forEach(ev => {
     (ev.days || []).forEach(d => {
@@ -5373,7 +5612,7 @@ function renderDashboard(){
 
   const upcomingHtml = upcoming.length ? upcoming.slice(0, 6).map(u => {
     const soon = u.date === todayKey;
-    return `<div class="dash-shoot-row${soon ? ' dash-shoot-today' : ''}">
+    return `<div class="dash-shoot-row${soon ? ' dash-shoot-today' : ''}" data-go="schedule" tabindex="0" role="button">
       <div class="dash-shoot-when">
         <div class="dash-shoot-day">${escapeHtml(dayLabel(u.date))}</div>
         <div class="dash-shoot-date">${escapeHtml(fmtDate(u.date))}${u.time ? ' · ' + escapeHtml(u.time) : ''}</div>
@@ -5386,7 +5625,7 @@ function renderDashboard(){
   }).join('') : `<p class="dash-empty">No upcoming shoots scheduled.</p>`;
 
   // Who's out on a shoot in the next 7 days — the quick "who's free?" answer
-  const weekEnd = new Date(Date.now() + 7*86400000).toISOString().slice(0,10);
+  const weekEnd = addDaysISO(todayISO(), 7);
   const busy = {};
   upcoming.filter(u => u.date <= weekEnd).forEach(u => {
     u.crew.forEach(n => { busy[n] = (busy[n] || 0) + 1; });
@@ -5642,7 +5881,7 @@ function updateFolderTotal(){
 }
 
 document.getElementById('btnAddFolderRow').addEventListener('click', () => {
-  currentFolders.push({ id: uid(), name: '', type: 'Photos', sizeGB: 0, fileCount: 0, copiedBy: whoAmI(), copiedDate: new Date().toISOString().slice(0,10) });
+  currentFolders.push({ id: uid(), name: '', type: 'Photos', sizeGB: 0, fileCount: 0, copiedBy: whoAmI(), copiedDate: todayISO() });
   renderFolderRows();
   const rows = document.querySelectorAll('#folderRows [data-f="name"]');
   if(rows.length) rows[rows.length-1].focus();
@@ -5851,7 +6090,7 @@ function handleRawDeletedChange(e){
   const dateField = document.getElementById('fRawDeletedDate');
   if(e.target.checked){
     wrap.style.display = '';
-    if(!dateField.value) dateField.value = new Date().toISOString().slice(0,10);
+    if(!dateField.value) dateField.value = todayISO();
     document.getElementById('fStatus').value = 'Raw Deleted';
   }else{
     wrap.style.display = 'none';
@@ -6053,9 +6292,10 @@ function askConfirm(title, body, onOk, okLabel){
 document.getElementById('btnConfirmCancel').onclick = () => { confirmOverlay.classList.remove('open'); pendingDelete = null; };
 confirmOverlay.addEventListener('click', e => { if(e.target === confirmOverlay){ confirmOverlay.classList.remove('open'); pendingDelete = null; } });
 document.getElementById('btnConfirmOk').onclick = async () => {
-  if(pendingDelete) await pendingDelete();
+  const run = pendingDelete;
+  pendingDelete = null; // a second tap must not run it again
   confirmOverlay.classList.remove('open');
-  pendingDelete = null;
+  if(run) await run();
 };
 
 // ---- Delegated row/card actions ----
@@ -6367,7 +6607,7 @@ async function runScan(topLevelFolders, total, progressEl){
       subfolders.push({
         id: uid(), name: childName, type: guessFolderType(childName),
         sizeGB: Math.round((stats.bytes / (1000**3)) * 100) / 100, // decimal GB, matching drive capacity units
-        fileCount: stats.files, copiedBy: whoAmI(), copiedDate: new Date().toISOString().slice(0,10)
+        fileCount: stats.files, copiedBy: whoAmI(), copiedDate: todayISO()
       });
     }
     // Any loose files sitting directly in the event folder (not in a subfolder) still count toward total size.
@@ -6622,19 +6862,48 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
   var NOT_REQUIRED_PATTERNS = ['not required','not req','notreq','not r','na','n/a','nr','-'];
 
   /* ---------- storage helpers (Supabase-backed, single shared row) ---------- */
+  // The whole schedule is one shared list. Before saving, bring in anything other people (or the
+  // Quotation page) changed since this screen loaded it, so nobody's work is overwritten.
+  var rosBase = { events: {}, crew: {} };
+  function rosRemember(kind) {
+    rosBase[kind] = {};
+    state[kind].forEach(function (x) { rosBase[kind][x.id] = JSON.stringify(x); });
+  }
+  async function rosMerge(kind) {
+    var res = await sb.from('crew_roster_data').select(kind).eq('id', 'main').single();
+    if (res.error) throw res.error;
+    var server = Array.isArray(res.data[kind]) ? res.data[kind] : [], base = rosBase[kind], mine = {}, seen = {};
+    state[kind].forEach(function (x) { mine[x.id] = x; });
+    var out = [];
+    server.forEach(function (sv) {
+      seen[sv.id] = true;
+      var m = mine[sv.id];
+      if (!m) { if (!(sv.id in base)) out.push(sv); return; }          // new from someone else, or removed here
+      if (JSON.stringify(m) === base[sv.id] && JSON.stringify(sv) !== base[sv.id]) {
+        Object.keys(m).forEach(function (k) { delete m[k]; }); Object.assign(m, sv); // untouched here: take theirs
+      }
+      out.push(m);
+    });
+    state[kind].forEach(function (m) { if (!seen[m.id] && (!(m.id in base) || JSON.stringify(m) !== base[m.id])) out.push(m); });
+    state[kind] = out;
+  }
   async function saveEvents() {
     try {
+      await rosMerge('events');
       var payload = { id: 'main', events: state.events, updated_by: whoAmI(), updated_at: new Date().toISOString() };
       var res = await sb.from('crew_roster_data').update(payload).eq('id', 'main');
       if (res.error) throw res.error;
+      rosRemember('events');
       return true;
     } catch (err) { toast("Couldn't save — try again.", true); return false; }
   }
   async function saveCrew() {
     try {
+      await rosMerge('crew');
       var payload = { id: 'main', crew: state.crew, updated_by: whoAmI(), updated_at: new Date().toISOString() };
       var res = await sb.from('crew_roster_data').update(payload).eq('id', 'main');
       if (res.error) throw res.error;
+      rosRemember('crew');
       return true;
     } catch (err) { toast("Couldn't save — try again.", true); return false; }
   }
@@ -6902,7 +7171,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     try {
       var res = await sb.from('crew_roster_data').select('events').eq('id', 'main').single();
       if (res.error) throw res.error;
-      if (Array.isArray(res.data.events)) state.events = res.data.events;
+      if (Array.isArray(res.data.events)) { state.events = res.data.events; rosRemember('events'); }
     } catch (e) { toast("Couldn't reach the server — try again.", true); return false; }
     var ev = state.events.find(function (x) { return x.id === evId; });
     if (!ev) { toast('That event no longer exists.', true); return false; }
@@ -7738,6 +8007,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       '</div>' +
       (canManageSchedule() ? '<div class="ros-event-block-actions">' +
       (status !== 'Completed' && status !== 'Cancelled' ? '<button type="button" class="ros-act-btn ros-act-done" data-action="complete-event" data-id="' + ev.id + '">\u2713 Mark completed</button>' : '') +
+      '<button type="button" class="ros-act-btn" data-action="msg-crew" data-id="' + ev.id + '">Message crew</button>' +
       '<button type="button" class="ros-act-btn' + (ev.dataCopied ? ' ros-act-on' : '') + '" data-action="copy-event" data-id="' + ev.id + '">' + (ev.dataCopied ? '\u2713 Data copied' : 'Data copied') + '</button>' +
       '<button type="button" class="ros-link-btn" data-action="edit-event" data-id="' + ev.id + '">Edit</button>' +
       '<button type="button" class="ros-link-btn ros-link-danger" data-action="delete-event" data-id="' + ev.id + '">Remove</button>' +
@@ -7778,7 +8048,8 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
         '</div>';
     }
     return section('Team crew', team, 'No permanent team members yet.') +
-           section('Freelancers', freelancers, 'No freelancers added yet.');
+           section('Freelancers', freelancers, 'No freelancers added yet.') +
+           (isAdmin() ? '<div class="ros-crew-section"><h3 class="ros-crew-section-head">Staff logins</h3><p class="ros-crew-section-empty" style="margin-bottom:10px;">Someone forgot their password? Set a new temporary one here \u2014 no email needed.</p><button type="button" class="ros-btn" data-action="staff-logins">Manage logins</button></div>' : '');
   }
   function crewBadgeHtml(c) {
     var initials = initialsOf(c.name);
@@ -8212,6 +8483,89 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       return (b.score - a.score) || ((b.near ? 1 : 0) - (a.near ? 1 : 0)) || String(b.e.eventDate || '').localeCompare(String(a.e.eventDate || ''));
     });
   }
+
+  /* ---------- Message crew (WhatsApp, one message per person) ---------- */
+  function cmOverlay(html) {
+    var old = document.getElementById('cmOv'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.className = 'cm-ov'; ov.id = 'cmOv';
+    ov.innerHTML = '<div class="cm-box">' + html + '</div>';
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+    var c = ov.querySelector('[data-cm-close]'); if (c) c.addEventListener('click', function () { ov.remove(); });
+    return ov;
+  }
+  function waNumber(phone) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (d.length === 10) return '91' + d;
+    if (d.length === 11 && d.charAt(0) === '0') return '91' + d.slice(1);
+    return d.length >= 11 ? d : '';
+  }
+  function personCrewText(ev, name, mine) {
+    var L = [];
+    L.push('Namaste ' + name + ' \ud83d\ude4f');
+    L.push('Your schedule for *' + (ev.title || 'the shoot') + '*:');
+    L.push('');
+    mine.forEach(function (m) {
+      L.push('\ud83d\udcc5 ' + formatDate(m.day.date) + (m.day.function ? ' \u2014 ' + m.day.function : '') + (m.day.time ? ' \u00b7 Call time ' + formatTime(m.day.time) : ''));
+      L.push('    Role: ' + m.roles.join(', '));
+    });
+    if (ev.venue) { L.push(''); L.push('\ud83d\udccd ' + ev.venue + '\n' + mapsHref(ev.venue)); }
+    L.push(''); L.push('Please reply \"OK\" to confirm. Thank you! \u2014 Meraki We Capture Memories');
+    return L.join('\n');
+  }
+  function openCrewMsgDialog(id) {
+    var ev = state.events.find(function (x) { return x.id === id; }); if (!ev) return;
+    var people = {}, order = [];
+    (ev.days || []).forEach(function (day) {
+      ROLE_KEYS.forEach(function (role) {
+        namesInRoleValue(day.roles && day.roles[role]).forEach(function (n) {
+          var k = n.toLowerCase();
+          if (!people[k]) { people[k] = { name: n, days: [] }; order.push(k); }
+          var d = people[k].days.filter(function (x) { return x.day === day; })[0];
+          if (!d) { d = { day: day, roles: [] }; people[k].days.push(d); }
+          d.roles.push(role);
+        });
+      });
+    });
+    if (!order.length) { cmOverlay('<h3>Message crew</h3><p class="cm-sub">No one is assigned to this event yet. Assign crew in Edit, then come back.</p><div class="cm-foot"><button class="ros-btn" data-cm-close>Close</button></div>'); return; }
+    var rows = order.map(function (k) {
+      var p = people[k];
+      var c = state.crew.filter(function (x) { return String(x.name || '').trim().toLowerCase() === k; })[0];
+      var num = c ? waNumber(c.phone) : '';
+      var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(personCrewText(ev, p.name, p.days));
+      return '<div class="cm-row"><div class="cm-who"><b>' + escapeHtml(p.name) + '</b><small>' + p.days.length + ' day' + (p.days.length > 1 ? 's' : '') + (num ? '' : ' \u00b7 no phone saved \u2014 you will pick the contact') + '</small></div>' +
+        '<a class="cm-wa' + (num ? '' : ' alt') + '" href="' + url + '" target="_blank" rel="noopener">WhatsApp</a></div>';
+    }).join('');
+    cmOverlay('<h3>Message crew</h3><p class="cm-sub">' + escapeHtml(ev.title || '') + ' \u2014 each person gets only their own days and roles. Add phone numbers in the Team tab so WhatsApp opens the right chat.</p>' + rows + '<div class="cm-foot"><button class="ros-btn" data-cm-close>Close</button></div>');
+  }
+
+  /* ---------- Staff logins: admin sets a temporary password ---------- */
+  async function openStaffLogins() {
+    if (!isAdmin()) return;
+    cmOverlay('<h3>Staff logins</h3><p class="cm-sub">Loading\u2026</p>');
+    var res = await sb.rpc('admin_list_logins');
+    if (res.error) { cmOverlay('<h3>Staff logins</h3><p class="cm-sub">Couldn\u2019t load: ' + escapeHtml(res.error.message) + '</p><div class="cm-foot"><button class="ros-btn" data-cm-close>Close</button></div>'); return; }
+    var rows = (res.data || []).map(function (u, i) {
+      return '<div class="cm-row"><div class="cm-who"><b>' + escapeHtml(u.full_name || u.email) + '</b><small>' + escapeHtml(u.email) + '</small></div>' +
+        '<button type="button" class="cm-wa alt" data-reset="' + i + '">Reset password</button></div>';
+    }).join('');
+    var ov = cmOverlay('<h3>Staff logins</h3><p class="cm-sub">Pick a person to set a new temporary password. They must change it when they sign in.</p>' + rows + '<div class="cm-foot"><button class="ros-btn" data-cm-close>Close</button></div>');
+    ov.querySelectorAll('[data-reset]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        var u = res.data[Number(b.getAttribute('data-reset'))];
+        var abc = 'abcdefghjkmnpqrstuvwxyz23456789', rnd = crypto.getRandomValues(new Uint32Array(7));
+        var pw = 'Meraki@' + Array.from(rnd, function (n) { return abc[n % abc.length]; }).join('');
+        var ok = await rosConfirm('Reset password?', 'Set a new temporary password for ' + (u.full_name || u.email) + '?', 'Reset');
+        if (!ok) return;
+        var r = await sb.rpc('admin_reset_password', { target_email: u.email, new_password: pw });
+        if (r.error) { toast("Couldn't reset: " + r.error.message, true); return; }
+        var msg = 'Namaste ' + (u.full_name || '') + ' \ud83d\ude4f\nYour Meraki Archive login (merakicrew.com):\nEmail: ' + u.email + '\nTemporary password: ' + pw + '\nYou will be asked to set your own password after signing in.';
+        cmOverlay('<h3>Password reset \u2714</h3><p class="cm-sub">' + escapeHtml(u.full_name || u.email) + ' can sign in with:</p><div class="cm-pw">' + pw + '</div>' +
+          '<div class="cm-foot"><a class="cm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Send on WhatsApp</a><button class="ros-btn" data-cm-close>Done</button></div>');
+      });
+    });
+  }
+
   function openCopyDialog(id) {
     var ev = state.events.find(function (x) { return x.id === id; });
     if (!ev) return;
@@ -8226,7 +8580,9 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
         '<h3>Data copied</h3>' +
         '<p class="sub">' + escapeHtml(ev.title || 'Event') + ' \u2014 note who copied the footage and where it is saved.</p>' +
         '<label>Copied by</label><input type="text" id="rosCopyBy" maxlength="80" value="' + escapeHtml(dc.by || whoAmI() || '') + '" placeholder="e.g. Ajay">' +
-        '<label>Copied to (drive / system)</label><input type="text" id="rosCopyTo" maxlength="120" value="' + escapeHtml(dc.to || '') + '" placeholder="e.g. Meraki HDD 03, Editing PC">' +
+        '<label>Copied to (drive / system)</label><input type="text" id="rosCopyTo" list="rosDriveList" maxlength="120" value="' + escapeHtml(dc.to || '') + '" placeholder="e.g. Meraki HDD 03, Editing PC">' +
+        '<datalist id="rosDriveList">' + (data.drives || []).map(function (d) { return '<option value="' + escapeHtml(d.label) + '">'; }).join('') + '</datalist>' +
+        '<label>Size in GB (optional)</label><input type="number" id="rosCopySize" min="0" inputmode="decimal" placeholder="e.g. 850">' +
         '<label>Date copied</label><input type="date" id="rosCopyOn" value="' + escapeHtml(dc.on || todayStr()) + '">' +
         '<label>Event ledger entry <span style="font-weight:400;color:#8a8aa3">(the copy details will also be saved there)</span></label><select id="rosCopyLedger" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5d5de;border-radius:8px;font-size:14px;background:#fff"></select>' +
         '<div id="rosCopyLedgerNote" style="font-size:11.5px;color:#8a8aa3;margin-top:4px"></div>' +
@@ -8242,15 +8598,20 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     var auto = false;
     if (!selId && cands.length && cands[0].score >= 1 && (cands[0].near || !cands[1] || cands[0].score > cands[1].score)) { selId = cands[0].e.id; auto = true; }
     var lsel = document.getElementById('rosCopyLedger');
-    lsel.innerHTML = '<option value="">\u2014 Don\u2019t link to the ledger \u2014</option>' + cands.slice(0, 60).map(function (c) {
+    var makeNew = !selId && !ev.dataCopied;
+    lsel.innerHTML = '<option value="__new"' + (makeNew ? ' selected' : '') + '>+ Create a new ledger entry for this shoot</option><option value="">\u2014 Don\u2019t link to the ledger \u2014</option>' + cands.slice(0, 60).map(function (c) {
       return '<option value="' + escapeHtml(c.e.id) + '"' + (c.e.id === selId ? ' selected' : '') + '>' +
         escapeHtml((c.e.client || 'Client') + ' \u00b7 ' + (c.e.eventName || c.e.eventType || 'Event') + (c.e.eventDate ? ' \u00b7 ' + c.e.eventDate : '')) + '</option>';
     }).join('');
-    document.getElementById('rosCopyLedgerNote').textContent = !cands.length ? 'No Event ledger entries found yet.' : (auto ? 'Matched automatically \u2014 change it if this is the wrong entry.' : (selId ? '' : 'Pick the matching entry so it shows in the Event ledger.'));
+    document.getElementById('rosCopyLedgerNote').textContent = auto ? 'Matched automatically \u2014 change it if this is the wrong entry.' : (makeNew ? 'No matching entry found, so a new one will be added to the Event ledger.' : '');
+    var sizeGB = 0;
     function writeLedger(ledgerId, by, to) {
       var rec = (data.events || []).find(function (x) { return x.id === ledgerId; });
       if (!rec) return;
       rec.copiedBy = by; rec.copiedTo = to;
+      var drv = to && (data.drives || []).find(function (d) { return d.label.trim().toLowerCase() === to.trim().toLowerCase(); });
+      if (drv && !rec.driveId) rec.driveId = drv.id;
+      if (sizeGB && !rec.sizeGB) rec.sizeGB = sizeGB;
       rec.updatedBy = whoAmI(); rec.updatedAt = new Date().toISOString();
       persistEvent(rec);
       if (typeof renderAll === 'function') renderAll();
@@ -8265,12 +8626,24 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       if (!by) { toast('Enter who copied the data.', true); return; }
       ev.dataCopied = { by: by, to: to, on: on || todayStr() };
       var chosen = lsel.value;
+      sizeGB = Number(document.getElementById('rosCopySize').value) || 0;
+      var last = (ev.days || []).map(function (d) { return d.date; }).filter(Boolean).sort().pop() || '';
+      if (last && last < todayStr() && ev.status !== 'Cancelled' && ev.status !== 'Completed') {
+        ev.status = 'Completed'; ev.completedOn = todayStr(); ev.completedBy = whoAmI();
+      }
+      if (chosen === '__new') {
+        var types = Array.from(document.getElementById('fEventType').options).map(function (o) { return o.value || o.text; });
+        var t = types.find(function (x) { return x.toLowerCase() === String(ev.eventType || '').toLowerCase(); }) || 'Other';
+        chosen = uid();
+        data.events.unshift(rowToEvent({ id: chosen, client: ev.title || 'Untitled', event_name: ev.title || '', event_type: t, event_date: last, size_gb: 0, drive_id: null,
+          status: 'In Editing', copied_by: '', copied_to: '', edited_date: '', delivered_date: '', notes: '' }));
+      }
       if (ev.ledgerId && ev.ledgerId !== chosen) writeLedger(ev.ledgerId, '', '');
       ev.ledgerId = chosen || undefined;
       if (!chosen) delete ev.ledgerId;
       if (await saveEvents()) {
         if (chosen) writeLedger(chosen, by, to);
-        close(); toast(chosen ? 'Data copy recorded and added to the Event ledger.' : 'Data copy recorded.'); renderContent();
+        close(); toast(chosen ? 'Data copy recorded and added to the Event ledger.' : 'Data copy recorded.'); if (rosInitialized) renderContent(); if (window.workAfter) window.workAfter();
       }
     };
     var clr = document.getElementById('rosCopyClear');
@@ -8400,6 +8773,8 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       else if (action === 'delete-event') deleteEvent(id);
       else if (action === 'complete-event') markEventCompleted(id);
       else if (action === 'copy-event') openCopyDialog(id);
+      else if (action === 'msg-crew') openCrewMsgDialog(id);
+      else if (action === 'staff-logins') openStaffLogins();
       else if (action === 'edit-crew') openCrewModal(state.crew.find(function (x) { return x.id === id; }));
       else if (action === 'delete-crew') deleteCrewMember(id);
       else if (action === 'add-first-event') rosOpenEventModal(null);
@@ -8450,9 +8825,11 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       if (res.error) throw res.error;
       state.events = Array.isArray(res.data.events) ? res.data.events : [];
       state.crew = Array.isArray(res.data.crew) ? res.data.crew : [];
+      rosRemember('events'); rosRemember('crew');
     } catch (err) {
       state.events = [];
       state.crew = [];
+      rosBase = { events: {}, crew: {} }; // nothing loaded, so a later save must not remove anything
       toast("Couldn't load crew schedule — check your connection", true);
     }
   }
@@ -8485,10 +8862,10 @@ const PAY_PRESETS = {
 const PAY = { rows: [], loaded: false, search: '', filter: 'all' };
 
 function inr(n){ return '₹' + (Number(n) || 0).toLocaleString('en-IN'); }
-function todayISO(){ return new Date().toISOString().slice(0,10); }
+function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function addDaysISO(iso, n){
-  const d = new Date(iso + 'T00:00:00'); if(isNaN(d)) return '';
-  d.setDate(d.getDate() + n); return d.toISOString().slice(0,10);
+  const d = new Date(iso + 'T00:00:00Z'); if(isNaN(d)) return '';
+  d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10);
 }
 function diffDays(aISO, bISO){ // a - b in whole days
   return Math.round((new Date(aISO + 'T00:00:00') - new Date(bISO + 'T00:00:00')) / 86400000);
@@ -8701,7 +9078,7 @@ function drawPayPlanForm(isNew){
     </div>`;
 
   // Quotations are admin-readable; offer them as a one-click source for client + total
-  sb.from('quotations').select('id,client,total_cost,doc_no').order('updated_at', { ascending:false }).limit(30).then(({ data: qs }) => {
+  sb.from('quotations').select('id,client,total_cost,doc_no').is('deleted_at', null).order('updated_at', { ascending:false }).limit(30).then(({ data: qs }) => {
     if(!qs || !qs.length || !payPlanState) return;
     const sel = document.getElementById('pp_import'); if(!sel) return;
     sel.innerHTML = '<option value="">Choose a quotation…</option>' + qs.map(q =>
@@ -8920,6 +9297,7 @@ function decorateDashboard(body){
   const old = document.getElementById('dashAttention'); if(old) old.remove();
   body.insertAdjacentHTML('afterbegin', dashAttentionHtml());
   wireDashAttention();
+  if(window.workRender) window.workRender();
   // Payments load in the background so the dashboard itself never waits on them
   if(isAdmin() && !PAY.loaded && !PAY.loading){
     PAY.loading = true;
@@ -8932,6 +9310,7 @@ function wireDashAttention(){
   });
 }
 function refreshDashAttention(){
+  if(window.workRender) window.workRender();
   const body = document.getElementById('dashboardBody');
   const cur = document.getElementById('dashAttention');
   if(!body || !cur) return;
@@ -8942,5 +9321,406 @@ function refreshDashAttention(){
   </div>
 </div>
 </div>
+<script>
+/* ===================== CLICKING, BACK BUTTON AND SAVE FEEDBACK ===================== */
+(function(){
+  const VIEWS = { dashboard:'Home', drives:'Drive registry', ledger:'Event ledger', schedule:'Crew Schedule', enquiries:'Enquiries', albums:'Album Studio', videos:'Video Studio', payments:'Payments', calendar:'Calendar' };
+  const PRIMARY = ['dashboard','schedule','ledger','calendar'];
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Phone menu: four main pages plus "More" ---------- */
+  const nav = document.querySelector('.mobile-nav');
+  nav.querySelectorAll('a').forEach(a => { if(!PRIMARY.includes(a.getAttribute('data-view'))) a.classList.add('mn-extra'); });
+  const more = document.createElement('button');
+  more.type = 'button'; more.className = 'mn-more'; more.setAttribute('aria-haspopup','dialog');
+  more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More';
+  nav.appendChild(more);
+  const sheet = document.createElement('div');
+  sheet.className = 'more-ov'; sheet.id = 'moreSheet';
+  document.body.appendChild(sheet);
+  const DRIVE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13 7.5 5h9L19 13M7 16.5h.01M11 16.5h6"/></svg>';
+  function openMore(){
+    const tiles = [...document.querySelectorAll('.sidebar-nav a')].filter(a => a.style.display !== 'none' && !PRIMARY.includes(a.getAttribute('data-view')));
+    const name = currentUser ? capitalizeName(currentUser.name || (currentUser.email||'').split('@')[0]) : '';
+    sheet.innerHTML = '<div class="more-sheet" role="dialog" aria-modal="true" aria-label="More"><div class="more-me"><div class="user-badge-avatar">' + escapeHtml((name[0]||'?').toUpperCase()) + '</div><div><b>' + escapeHtml(name) + '</b><small>' + (isAdmin() ? 'Admin' : escapeHtml(currentUser && currentUser.title || 'Employee')) + '</small></div><button type="button" class="more-x" aria-label="Close">&times;</button></div><div class="more-grid"></div><button type="button" class="more-out">Log out</button></div>';
+    const grid = sheet.querySelector('.more-grid');
+    tiles.forEach(a => {
+      const v = a.getAttribute('data-view');
+      const src = v ? nav.querySelector('a[data-view="' + v + '"] svg') : nav.querySelector('[data-quote-nav] svg');
+      const t = document.createElement(v ? 'button' : 'a');
+      t.className = 'more-tile' + (v && v === document.body.dataset.view ? ' on' : '');
+      t.innerHTML = (src ? src.outerHTML : DRIVE_SVG) + '<span>' + escapeHtml(v ? VIEWS[v] : 'Quotation') + '</span>';
+      if(v){ t.type = 'button'; t.onclick = () => { closeMore(); switchView(v); }; }
+      else { t.href = a.getAttribute('href'); t.target = '_blank'; t.rel = 'noopener'; t.onclick = closeMore; }
+      grid.appendChild(t);
+    });
+    sheet.querySelector('.more-x').onclick = closeMore;
+    sheet.querySelector('.more-out').onclick = async () => { closeMore(); await sb.auth.signOut(); };
+    sheet.classList.add('open'); document.body.classList.add('more-open');
+  }
+  function closeMore(){ sheet.classList.remove('open'); document.body.classList.remove('more-open'); }
+  more.addEventListener('click', openMore);
+  sheet.addEventListener('click', e => { if(e.target === sheet) closeMore(); });
+  $('userBadge').addEventListener('click', e => { if(e.target.closest('.user-badge-avatar') && matchMedia('(max-width:900px)').matches) openMore(); });
+
+  /* ---------- Page title, address and Back button ---------- */
+  let current = 'dashboard', fromPop = false, atModal = false;
+  document.body.dataset.view = 'dashboard';
+  const canHash = () => !/access_token|error=|type=recovery/.test(location.hash);
+  function put(kind, st, view){ if(canHash()) try{ history[kind + 'State'](st, '', '#' + view); }catch(e){} atModal = !!st.modal; }
+  window.uxViewChanged = function(view){
+    document.body.dataset.view = view;
+    $('pageTitle').textContent = VIEWS[view] || '';
+    document.title = (view === 'dashboard' ? '' : VIEWS[view] + ' · ') + baseTitle;
+    more.classList.toggle('active', !PRIMARY.includes(view));
+    if(!fromPop) put(atModal || view === current ? 'replace' : 'push', { v:view }, view);
+    current = view;
+  };
+  const baseTitle = document.title;
+  /* After signing in: stay on the page that was open before a refresh. */
+  window.uxStart = function(){
+    const h = location.hash.slice(1);
+    const v = VIEWS[h] ? h : 'dashboard';
+    current = v;
+    switchView(v);
+  };
+
+  const DIRTY_SKIP = ['confirmOverlay','contentsOverlay','scanOverlay','moreSheet'];
+  function openLayer(){
+    const list = [...document.querySelectorAll('.overlay.open, .ros-modal-overlay:not(.ros-hidden), .cm-ov, .more-ov.open')];
+    return list.find(x => x.id === 'confirmOverlay') || list[list.length - 1] || null;
+  }
+  function closeLayer(ov){
+    if(ov === sheet) return closeMore();
+    if(ov.classList.contains('cm-ov')) return ov.remove();
+    delete ov.dataset.dirty;
+    const b = ov.querySelector('[id^=btnCancel],#btnConfirmCancel,#btnCloseContents,[id^=ros][id$=CancelBtn]');
+    if(b) b.click(); else ov.classList.remove('open');
+  }
+  /* Typed something and about to lose it? Ask first. */
+  function leave(ov){
+    if(ov.dataset.dirty && !DIRTY_SKIP.includes(ov.id)){
+      askConfirm('Close without saving?', 'What you typed here has not been saved yet.', () => closeLayer(ov), 'Close without saving');
+      return false;
+    }
+    closeLayer(ov); return true;
+  }
+  window.addEventListener('popstate', e => {
+    const wasModal = atModal; atModal = !!(e.state && e.state.modal);
+    const ov = openLayer();
+    if(ov){
+      if(!leave(ov) || openLayer()) put('push', { v:current, modal:true }, current);
+      return;
+    }
+    const v = (e.state && e.state.v) || location.hash.slice(1);
+    if(!VIEWS[v] || !currentUser) return;
+    if(v === current){ if(wasModal) history.back(); return; }
+    fromPop = true; try{ switchView(v); }finally{ fromPop = false; }
+  });
+  new MutationObserver(muts => {
+    muts.forEach(m => {
+      const t = m.target;
+      if(m.type === 'attributes' && t.matches('.overlay,.ros-modal-overlay')){
+        const isOpen = t.classList.contains('overlay') ? t.classList.contains('open') : !t.classList.contains('ros-hidden');
+        if(isOpen !== (t._uxOpen || false)){ t._uxOpen = isOpen; delete t.dataset.dirty; }
+      }
+    });
+    if(openLayer() && !atModal && currentUser) put('push', { v:current, modal:true }, current);
+  }).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:['class'] });
+
+  const layerOf = el => el && el.closest ? el.closest('.overlay,.ros-modal-overlay') : null;
+  ['input','change'].forEach(t => document.addEventListener(t, e => { const ov = layerOf(e.target); if(ov) ov.dataset.dirty = '1'; }, true));
+  window.addEventListener('beforeunload', e => { if(document.querySelector('[data-dirty]')){ e.preventDefault(); e.returnValue = ''; } });
+
+  /* Outside-click: ignore a text selection that ends outside, and protect typed work. */
+  let downOn = null;
+  document.addEventListener('mousedown', e => { downOn = e.target; }, true);
+  document.addEventListener('click', e => {
+    const ov = e.target;
+    if(!ov.matches || !ov.matches('.overlay,.ros-modal-overlay') || ov.id === 'confirmOverlay') return;
+    if(downOn && downOn !== ov){ e.stopPropagation(); return; }
+    if(ov.dataset.dirty && !DIRTY_SKIP.includes(ov.id)){ e.stopPropagation(); leave(ov); }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){
+      const ov = openLayer();
+      if(!ov || ov.id === 'contentsOverlay') return;
+      e.stopPropagation(); leave(ov);
+    } else if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-go]')){
+      e.preventDefault(); e.target.click();
+    }
+  }, true);
+
+  /* ---------- Cards that open a page ---------- */
+  document.addEventListener('click', e => {
+    const c = e.target.closest && e.target.closest('[data-go]');
+    if(c && !e.target.closest('a,button,select,input')) switchView(c.getAttribute('data-go'));
+  });
+
+  /* ---------- One tap = one save ---------- */
+  const SAVE = '[id^=btnSave],#rosEventSaveBtn,#rosCrewSaveBtn,#rosCopySave,#btnConfirmOk,#btnConfirmPaid';
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest(SAVE);
+    if(!b) return;
+    // The confirm box is reused for different questions and already runs only once.
+    if(b.id !== 'btnConfirmOk' && b._uxAt && (Date.now() - b._uxAt < 600 || (b.classList.contains('is-saving') && uxNet.writes > 0))){ e.stopPropagation(); e.preventDefault(); return; }
+    b._uxAt = Date.now(); uxNet.btn = b;
+  }, true);
+})();
+</script>
+<script>
+/* ===================== WORK TO FINISH: what is waiting, and one tap to finish it ===================== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = t => escapeHtml(String(t == null ? '' : t));
+  const TYPES = { wedding:'Wedding', roka:'Roka', engagement:'Engagement', birthday:'Birthday', anniversary:'Anniversary', babyshower:'Baby Shower', other:'Other' };
+  const ROLE_FROM = { 'Traditional Photo':'photoTraditional','Traditional Video':'cineTraditional','Candid Cam':'photoCandid','Cinematic Video':'cineLead','Drone':'cineDrone','Assistant':'photoAssistant' };
+  const W = { quotes:[], enq:[], at:0, busy:false, all:{} };
+  const short = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+  const trim = x => String(x == null ? '' : x).trim();
+  const qDays = q => ((q.snapshot && q.snapshot.days) || []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date || '')).sort((a,b) => a.date < b.date ? -1 : 1);
+  const evDates = e => (e.days || []).map(d => d.date).filter(Boolean).sort();
+  const noName = q => !trim(q.client) || /^the couple$/i.test(trim(q.client));
+
+  async function load(force){
+    if(!currentUser || W.busy || (!force && Date.now() - W.at < 60000)) return;
+    W.busy = true; W.at = Date.now();
+    try{
+      if(isAdmin()){
+        const [q, e] = await Promise.all([
+          sb.from('quotations').select('id,client,doc_no,status,total_cost,snapshot').is('deleted_at', null),
+          sb.from('enquiries').select('id,client,stage,event_date,next_followup')
+        ]);
+        if(!q.error) W.quotes = q.data || [];
+        if(!e.error) W.enq = e.data || [];
+      } else { W.quotes = []; W.enq = []; }
+    }catch(err){ console.error(err); }
+    W.busy = false; draw();
+  }
+
+  function waitingQuotes(){
+    const today = todayISO(), booked = new Set((dashRoster.events || []).map(e => e.quoteId).filter(Boolean));
+    return W.quotes.filter(q => q.status !== 'Lost' && !booked.has(q.id))
+      .map(q => ({ q, days:qDays(q).filter(d => d.date >= today) })).filter(x => x.days.length)
+      .sort((a,b) => a.days[0].date < b.days[0].date ? -1 : 1);
+  }
+  /* Already noted in the ledger by hand: same names, same dates, and someone is written as "copied by". */
+  function inLedger(e){ return ledgerCandidates(e).some(c => c.score >= 2 && c.near && trim(c.e.copiedBy)); }
+  function uncopied(){
+    const today = todayISO(), from = addDaysISO(today, -60);
+    return (dashRoster.events || []).filter(e => { const l = evDates(e).pop(); return l && l < today && l >= from && e.status !== 'Cancelled' && !e.dataCopied && !inLedger(e); })
+      .sort((a,b) => evDates(b).pop() < evDates(a).pop() ? -1 : 1);
+  }
+  /* Days where more than one shoot falls together: booked shoots plus quotations still waiting. */
+  function busyDays(wait){
+    const today = todayISO(), m = {};
+    const add = (date, name, need, firm) => { if(date < today) return; (m[date] = m[date] || []).push({ name, need, firm }); };
+    const byId = Object.fromEntries(W.quotes.map(q => [q.id, q]));
+    (dashRoster.events || []).filter(e => e.status !== 'Cancelled').forEach(e => (e.days || []).forEach(d => {
+      const q = e.quoteId && byId[e.quoteId], qd = q && qDays(q).find(x => x.date === d.date);
+      if(d.date) add(d.date, e.title, qd ? Number(qd.members) || 0 : 0, true);
+    }));
+    wait.forEach(x => x.days.forEach(d => add(d.date, trim(x.q.client), Number(d.members) || 0, false)));
+    return Object.keys(m).sort().map(date => ({ date, list:m[date] })).filter(x => x.list.length > 1);
+  }
+
+  function row(main, sub, acts, tag){
+    return '<div class="wk-row stack"><div class="wk-main"><b>' + main + '</b>' + (tag || '') + '<small>' + sub + '</small></div><div class="wk-acts">' + acts + '</div></div>';
+  }
+  function section(key, title, why, rows, max){
+    if(!rows.length) return '';
+    const open = W.all[key], show = open ? rows : rows.slice(0, max);
+    return '<div class="wk-sec"><h3>' + title + ' <span>' + rows.length + '</span></h3><p class="wk-why">' + why + '</p>' + show.join('') +
+      (rows.length > max ? '<button type="button" class="wk-more" data-wk="all" data-id="' + key + '">' + (open ? 'Show fewer' : 'Show all ' + rows.length) + '</button>' : '') + '</div>';
+  }
+  const line = (title, why, btn) => '<div class="wk-sec wk-line"><div><h3>' + title + '</h3><p class="wk-why">' + why + '</p></div>' + btn + '</div>';
+
+  let last = '';
+  function draw(){
+    const root = $('workRoot'); if(!root || !currentUser) return;
+    const admin = isAdmin(), wait = admin ? waitingQuotes() : [], cop = uncopied(), busy = admin ? busyDays(wait) : [];
+    const clash = new Set(busy.map(b => b.date));
+    let n = wait.length + cop.length, h = '';
+    h += section('q', 'Quotations with dates coming up', 'Booked? One tap adds it to Crew Schedule, Enquiries and Payments.', wait.map(({ q, days }) => {
+      const hit = days.some(d => clash.has(d.date));
+      const range = short(days[0].date) + (days.length > 1 ? ' – ' + short(days[days.length-1].date) : '');
+      return row(esc(noName(q) ? 'No client name yet' : q.client), range + ' · ' + days.length + ' day' + (days.length>1?'s':'') + (q.total_cost ? ' · ' + inr(q.total_cost) : ''),
+        (noName(q) ? '<a class="wk-b" href="quotation.html" target="_blank" rel="noopener">Add name</a>' : '<button type="button" class="wk-b go" data-wk="book" data-id="' + esc(q.id) + '">Booked</button>') +
+        '<button type="button" class="wk-b" data-wk="lost" data-id="' + esc(q.id) + '">Not booked</button>', hit ? '<span class="wk-tag">Same-day shoots</span>' : '');
+    }), 4);
+    h += section('c', 'Shoots finished: is the data copied?', 'Note who copied it and which drive. It also goes into the Event ledger.', cop.map(e => {
+      const ds = evDates(e);
+      return row(esc(e.title), 'Finished ' + short(ds[ds.length-1]) + ' · ' + diffDays(todayISO(), ds[ds.length-1]) + ' days ago', '<button type="button" class="wk-b go" data-wk="copy" data-id="' + esc(e.id) + '">Data copied</button>');
+    }), 4);
+    if(admin){
+      const od = W.enq.filter(e => ENQ_OPEN.includes(e.stage) && ((e.next_followup && e.next_followup < todayISO()) || (e.event_date && e.event_date < todayISO())));
+      if(od.length){ n++; h += line('Enquiries waiting for a call', esc(od.map(e => trim(e.client)).slice(0,3).join(', ')) + (od.length > 3 ? ' and ' + (od.length-3) + ' more' : '') + ': follow-up or event date has passed.', '<button type="button" class="wk-b" data-wk="enq">Open</button>'); }
+      const late = data.events.filter(isLateDelivery).length, nod = data.events.filter(e => !e.eventDate && e.status !== 'Delivered' && e.status !== 'Raw Deleted').length;
+      if(late){ n++; h += line(late + ' ledger entries past delivery date', 'Already delivered? Select them together and mark them in one go.', '<button type="button" class="wk-b" data-wk="late">Update</button>'); }
+      if(nod){ n++; h += line(nod + ' old entries still “In Editing”', 'They have no date, so the app cannot tell what is really pending.', '<button type="button" class="wk-b" data-wk="nodate">Clean up</button>'); }
+      const np = (dashRoster.crew || []).filter(c => !trim(c.phone)).length;
+      if(np){ n++; h += line('Crew phone numbers missing: ' + np + ' of ' + dashRoster.crew.length, 'Add them once and “Message crew” opens the right WhatsApp chat.', '<button type="button" class="wk-b" data-wk="phones">Add numbers</button>'); }
+    }
+    let html = '';
+    if(h) html = '<section class="wk-card"><div class="wk-head"><h2>Work to finish</h2><span class="wk-n">' + n + '</span></div>' + h + '</section>';
+    if(busy.length){
+      const team = (dashRoster.crew || []).length;
+      html += '<section class="wk-card"><div class="wk-head"><h2>Busy dates ahead</h2></div>' + busy.slice(0, W.all.b ? 60 : 6).map(b => {
+        const need = b.list.reduce((s,x) => s + x.need, 0), bad = b.list.length > 2 || (team && need > team), d = new Date(b.date + 'T00:00:00');
+        return '<div class="wk-day' + (bad ? ' bad' : '') + '"><div class="wk-dt"><b>' + d.getDate() + '</b><i>' + d.toLocaleDateString('en-IN', { month:'short' }) + '</i></div><div><b class="t">' + b.list.length + ' shoots</b><small>' + b.list.map(x => esc(x.name) + (x.firm ? '' : ' (quotation)')).join(', ') + '</small>' +
+          (need ? '<small class="' + (team && need > team ? 'r' : '') + '">Quotations ask for ' + need + ' people' + (team ? ' · team list has ' + team : '') + '</small>' : '') + '</div></div>';
+      }).join('') + (busy.length > 6 ? '<div class="wk-sec"><button type="button" class="wk-more" style="padding:0" data-wk="all" data-id="b">' + (W.all.b ? 'Show fewer' : 'Show all ' + busy.length + ' dates') + '</button></div>' : '') + '</section>';
+    }
+    if(html) html = '<div class="wk' + (busy.length && h ? '' : ' one') + '">' + html + '</div>';
+    if(html !== last || !root.innerHTML){ root.innerHTML = html; last = html; }
+  }
+  window.workRender = () => { draw(); load(false); };
+  window.workAfter = async () => { await loadDashRoster(); renderAll(); await load(true); };
+
+  /* ---------- Booking (same steps as "Book event" on the Quotation page) ---------- */
+  async function book(q){
+    const f = (q.snapshot && q.snapshot.fields) || {}, ds = qDays(q), undated = ((q.snapshot && q.snapshot.days) || []).filter(d => d && !trim(d.date)).map(d => trim(d.event)).filter(Boolean);
+    const type = f.eventType === 'other' && trim(f.eventCustom) ? trim(f.eventCustom) : (TYPES[f.eventType] || 'Wedding');
+    const client = trim(q.client), key = client.toLowerCase(), done = [], bad = [], now = () => new Date().toISOString(), by = whoAmI();
+    const from = q.doc_no ? ' ' + q.doc_no : '';
+    try{
+      const r = await sb.from('enquiries').select('*'); if(r.error) throw r.error;
+      const ex = r.data.find(e => e.id === 'enq_' + q.id) || r.data.find(e => trim(e.client).toLowerCase() === key && e.stage !== 'Lost');
+      const log = { date:todayISO(), text:'Booked from quotation' + from, by }, fns = ds.map(d => ({ name:trim(d.event), date:d.date, venue:'' }));
+      const w = ex
+        ? await sb.from('enquiries').update({ stage:'Booked', quoted:q.total_cost || ex.quoted, event_date:ds[0].date, event_type:ex.event_type || type, next_followup:null, functions:(ex.functions && ex.functions.length) ? ex.functions : fns, log:(ex.log || []).concat(ex.stage === 'Booked' ? [] : [log]), updated_by:by, updated_at:now() }).eq('id', ex.id)
+        : await sb.from('enquiries').insert({ id:'enq_' + q.id, client, source:'Other', event_type:type, event_date:ds[0].date, venue:'', stage:'Booked', budget:null, quoted:q.total_cost || null, next_followup:null, lost_reason:'', notes:'Created from quotation' + from, log:[log], functions:fns, updated_by:by, updated_at:now() });
+      if(w.error) throw w.error;
+      done.push('Enquiries: marked Booked');
+    }catch(e){ bad.push('Enquiries: ' + (e.message || e)); }
+    try{
+      const r = await sb.from('crew_roster_data').select('events').eq('id','main').single(); if(r.error) throw r.error;
+      const evs = Array.isArray(r.data.events) ? r.data.events : [];
+      if(!evs.some(e => e.quoteId === q.id)){
+        const top = evs.reduce((m,e) => Math.max(m, Number((/^CS-(\d+)$/.exec(e.refCode || '') || [])[1]) || 0), evs.length);
+        const crewText = d => Object.values(ROLE_FROM).concat('cineSelfie').map(k => trim(d[k])).filter(Boolean).join(', ');
+        evs.push({ id:uid(), refCode:'CS-' + String(top + 1).padStart(4,'0'), title:client + (type === 'Wedding' ? '' : ' — ' + type), eventType:type, status:'Confirmed', venue:'', quoteId:q.id,
+          notes:'Crew plan from quotation:\n' + ds.map((d,i) => 'Day ' + (i+1) + ' (' + d.date + ') ' + trim(d.event) + ': ' + (crewText(d) || 'crew not specified')).join('\n') + (undated.length ? '\nDate not fixed yet: ' + undated.join(', ') : ''),
+          contactPerson:'', contactNumber:'', rentalFrom:'', rentalStatus:'',
+          days:ds.map(d => { const any = crewText(d), roles = {}; Object.keys(ROLE_FROM).forEach(k => { roles[k] = any && !trim(d[ROLE_FROM[k]]) ? 'Not required' : ''; }); return { date:d.date, time:'', function:trim(d.event), roles }; }) });
+        const w = await sb.from('crew_roster_data').update({ events:evs, updated_by:by, updated_at:now() }).eq('id','main'); if(w.error) throw w.error;
+      }
+      done.push('Crew Schedule: ' + ds.length + ' day' + (ds.length > 1 ? 's' : '') + ' added. Assign the crew there.');
+      if(undated.length) done.push('No date yet, so not added: ' + undated.join(', '));
+    }catch(e){ bad.push('Crew Schedule: ' + (e.message || e)); }
+    try{
+      const total = Number(q.total_cost) || 0, pr = ((q.snapshot && q.snapshot.payRows) || []).filter(p => p && Number(p.pct) > 0);
+      if(total && pr.length){
+        const r = await sb.from('client_payments').select('id,client'); if(r.error) throw r.error;
+        if(r.data.some(p => trim(p.client).toLowerCase() === key)) done.push('Payments: plan already exists');
+        else {
+          let left = total; const end = ds[ds.length-1].date;
+          const rows = pr.map((p,i) => {
+            const amount = i === pr.length-1 ? left : Math.round(total * Number(p.pct) / 100); left -= amount;
+            const l = trim(p.label) || 'Installment ' + (i+1);
+            const due = /book|advance/i.test(l) || (i === 0 && pr.length > 1) ? todayISO() : /deliver/i.test(l) ? addDaysISO(end, DELIVERY_DAYS) : addDaysISO(end, 1);
+            return { id:'pay_' + q.id + '_' + i, client, label:l, amount, due_date:due, sort:i, updated_by:by, updated_at:now() };
+          });
+          const w = await sb.from('client_payments').insert(rows); if(w.error) throw w.error;
+          done.push('Payments: ' + rows.map(r => inr(r.amount) + ' by ' + short(r.due_date)).join(', ') + '. Already received the advance? Mark it paid.');
+        }
+      }
+    }catch(e){ bad.push('Payments: ' + (e.message || e)); }
+    if(!bad.length) await sb.from('quotations').update({ status:'Accepted' }).eq('id', q.id);
+    PAY.loaded = false;
+    const msg = 'Namaste ' + client + ' ji 🙏\n\nThank you for choosing Meraki We Capture Memories! Your ' + type.toLowerCase() + ' coverage is confirmed:\n\n' + ds.map(d => fmtDate(d.date) + (trim(d.event) ? ' – ' + trim(d.event) : '')).join('\n') + '\n\nWe will share the crew details closer to the date. Looking forward to capturing your memories ❤️';
+    cmOverlay('<h3>' + (bad.length ? 'Partly done: ' : 'Booked ✓ ') + esc(client) + '</h3><ul class="cm-ul">' + done.concat(bad.map(b => 'Problem in ' + b)).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (bad.length ? '<p class="cm-sub">Tap Booked again to finish the rest. Nothing will be added twice.</p>' : '') +
+      '<div class="cm-foot"><a class="cm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Send confirmation</a><button type="button" class="ros-btn" data-cm-close>Done</button></div>');
+    await window.workAfter();
+  }
+
+  /* ---------- Crew phone numbers, all in one place ---------- */
+  function phones(){
+    const list = dashRoster.crew || [];
+    const ov = cmOverlay('<h3>Crew phone numbers</h3><p class="cm-sub">10-digit mobile numbers. Leave blank if you don’t have it.</p>' +
+      list.map(c => '<div class="cm-row"><div class="cm-who"><b>' + esc(c.name) + '</b></div><input class="cm-in" type="tel" inputmode="tel" aria-label="Phone of ' + esc(c.name) + '" data-c="' + esc(c.id) + '" value="' + esc(c.phone || '') + '" placeholder="98765 43210"></div>').join('') +
+      '<div class="cm-foot"><button type="button" class="wk-b" data-cm-close>Cancel</button><button type="button" class="wk-b go" id="phSave">Save</button></div>');
+    $('phSave').onclick = async function(){
+      const wrong = [...ov.querySelectorAll('.cm-in')].find(i => i.value.trim() && !waNumber(i.value));
+      if(wrong){ wrong.focus(); wrong.style.borderColor = 'var(--danger)'; toast('That number does not look right.', true); return; }
+      this.disabled = true;
+      const vals = {}; ov.querySelectorAll('.cm-in').forEach(i => { vals[i.getAttribute('data-c')] = i.value.trim(); });
+      const r = await sb.from('crew_roster_data').select('crew').eq('id','main').single();
+      let err = r.error;
+      if(!err){ r.data.crew.forEach(c => { if(c.id in vals) c.phone = vals[c.id]; }); err = (await sb.from('crew_roster_data').update({ crew:r.data.crew, updated_by:whoAmI(), updated_at:new Date().toISOString() }).eq('id','main')).error; }
+      if(err){ this.disabled = false; toast("Couldn't save. Try again.", true); return; }
+      ov.remove(); toast('Phone numbers saved'); await window.workAfter();
+    };
+  }
+
+  function ledger(filter){
+    switchView('ledger');
+    $('searchInput').value = ''; $('filterDrive').value = ''; $('filterStatus').value = filter; renderTable(); setBulk(true);
+  }
+  $('workRoot').addEventListener('click', async e => {
+    const b = e.target.closest('[data-wk]'); if(!b || b.disabled) return;
+    const id = b.getAttribute('data-id'), a = b.getAttribute('data-wk'), q = W.quotes.find(x => x.id === id);
+    if(a === 'all'){ W.all[id] = !W.all[id]; draw(); }
+    else if(a === 'book' && q) askConfirm('Mark ' + trim(q.client) + ' as booked?', 'This adds the shoot dates to Crew Schedule, marks the enquiry Booked and creates the payment plan.', async () => { b.disabled = true; b.textContent = 'Working…'; try{ await book(q); }finally{ last = ''; draw(); } }, 'Yes, booked');
+    else if(a === 'lost' && q) askConfirm('Not booked?', trim(q.client) + ' will be marked Lost and leave this list. The quotation itself stays saved.', async () => {
+      const r = await sb.from('quotations').update({ status:'Lost', updated_by:whoAmI(), updated_at:new Date().toISOString() }).eq('id', q.id);
+      if(r.error){ toast("Couldn't save. Try again.", true); return; } q.status = 'Lost'; draw(); toast(trim(q.client) + ' marked as not booked'); }, 'Mark not booked');
+    else if(a === 'copy'){ b.disabled = true; await loadRosterData(); b.disabled = false; openCopyDialog(id); }
+    else if(a === 'enq') switchView('enquiries');
+    else if(a === 'late') ledger('__late');
+    else if(a === 'nodate') ledger('__nodate');
+    else if(a === 'phones') phones();
+  });
+
+  /* ---------- Ledger: change many entries together ---------- */
+  const sel = new Set(), wrap = $('tableWrap');
+  const bar = document.createElement('div'); bar.id = 'bulkBar';
+  bar.innerHTML = '<b></b><button type="button" data-b="all">Select all shown</button><button type="button" data-b="Edited">Mark edited</button><button type="button" class="go" data-b="Delivered">Mark delivered</button><button type="button" data-b="x">Close</button>';
+  document.body.appendChild(bar);
+  const cards = () => [...wrap.querySelectorAll('.event-card[data-ev]')];
+  function paint(){
+    if(!document.body.classList.contains('bulk')) return;
+    cards().forEach(c => { const on = sel.has(c.dataset.ev); if(c.classList.contains('sel') !== on) c.classList.toggle('sel', on); });
+    bar.querySelector('b').textContent = sel.size ? sel.size + ' selected' : 'Tap the entries to change';
+    bar.querySelectorAll('[data-b=Edited],[data-b=Delivered]').forEach(b => b.disabled = !sel.size);
+    const c = cards(); bar.querySelector('[data-b=all]').textContent = c.length && c.every(x => sel.has(x.dataset.ev)) ? 'Clear all' : 'Select all shown';
+  }
+  function setBulk(on){ sel.clear(); document.body.classList.toggle('bulk', on); cards().forEach(c => c.classList.remove('sel')); $('btnBulk').textContent = on ? 'Stop selecting' : 'Select many'; paint(); }
+  $('btnBulk').onclick = () => setBulk(!document.body.classList.contains('bulk'));
+  ['filterStatus','filterDrive','searchInput'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { sel.clear(); setTimeout(paint, 0); }));
+  new MutationObserver(paint).observe(wrap, { childList:true });
+  wrap.addEventListener('click', e => {
+    if(!document.body.classList.contains('bulk')) return;
+    const c = e.target.closest('.event-card[data-ev]'); if(!c) return;
+    e.preventDefault(); e.stopPropagation();
+    sel.has(c.dataset.ev) ? sel.delete(c.dataset.ev) : sel.add(c.dataset.ev); paint();
+  }, true);
+  async function write(groups){ // [[status, ids]]
+    for(const [status, ids] of groups) for(let i = 0; i < ids.length; i += 50){
+      const part = ids.slice(i, i + 50), stamp = new Date().toISOString();
+      const r = await sb.from('events').update({ status, updated_by:whoAmI(), updated_at:stamp }).in('id', part);
+      if(r.error){ toast("Couldn't save all of them. Try again.", true); await loadData(true); return false; }
+      data.events.forEach(e => { if(part.includes(e.id)){ e.status = status; e.updatedBy = whoAmI(); e.updatedAt = stamp; } });
+    }
+    return true;
+  }
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-b]'); if(!b || b.disabled) return; const k = b.getAttribute('data-b');
+    if(k === 'x') return setBulk(false);
+    if(k === 'all'){ const c = cards(), full = c.every(x => sel.has(x.dataset.ev)); c.forEach(x => full ? sel.delete(x.dataset.ev) : sel.add(x.dataset.ev)); return paint(); }
+    const ids = [...sel], old = {}; ids.forEach(id => { const ev = data.events.find(x => x.id === id); if(ev) (old[ev.status || 'In Editing'] = old[ev.status || 'In Editing'] || []).push(id); });
+    askConfirm('Mark ' + ids.length + ' as ' + k.toLowerCase() + '?', 'Only the status changes. No files or entries are removed.', async () => {
+      if(!await write([[k, ids]])) return;
+      sel.clear(); renderAll(); paint();
+      const host = $('toastHost'), t = document.createElement('div'); t.className = 'toast show';
+      t.innerHTML = ids.length + ' marked ' + k.toLowerCase() + ' <button type="button" style="margin-left:10px;border:0;border-radius:6px;padding:6px 12px;font-weight:700;">Undo</button>';
+      host.appendChild(t); setTimeout(() => t.remove(), 15000);
+      t.querySelector('button').onclick = async () => { t.remove(); if(await write(Object.entries(old))){ renderAll(); toast('Changed back'); } };
+    }, 'Mark ' + k.toLowerCase());
+  });
+  const oldHook = window.uxViewChanged;
+  window.uxViewChanged = v => { if(v !== 'ledger' && document.body.classList.contains('bulk')) setBulk(false); $('btnBulk').style.display = isAdmin() ? '' : 'none'; oldHook(v); if(v === 'dashboard') window.workRender(); };
+})();
+</script>
 </body>
 </html>

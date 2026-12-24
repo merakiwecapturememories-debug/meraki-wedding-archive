@@ -1075,6 +1075,8 @@
   }
   @keyframes qgspin{ to{ transform:rotate(360deg); } }
   #qGate a{ color:#a9782f; font-weight:600; }
+</style>
+<style id="qAppStyle">
   .q-saved-tag{
     display:inline-flex;align-items:center;font-size:12px;font-weight:600;
     color:#6a5a33;background:#f3e7cd;border:1px solid #ddc99a;
@@ -1085,7 +1087,7 @@
     align-items:center;justify-content:center;padding:20px;z-index:9999;
   }
   #qListPanel{
-    background:#faf5ea;border-radius:14px;width:100%;max-width:620px;
+    background:#faf5ea;border-radius:14px;width:100%;max-width:780px;
     max-height:82vh;display:flex;flex-direction:column;overflow:hidden;
     box-shadow:0 24px 60px rgba(0,0,0,0.3);
   }
@@ -1105,10 +1107,55 @@
   .q-list-meta{font-size:12px;color:#7a6a55;margin-top:2px;}
   .q-list-empty{text-align:center;color:#7a6a55;font-size:13.5px;padding:26px 0;}
   .q-del{color:#a33;border-color:#e0bcbc;}
+  .q-list-row{flex-wrap:wrap;}
+  .q-book{background:#2f7d4f;color:#fff;border-color:#2f7d4f;}
+  .q-booked{font-size:11px;color:#2f7d4f;font-weight:700;}
+  #qBookMsg{display:none;position:fixed;inset:0;background:rgba(35,32,29,.6);z-index:10000;align-items:center;justify-content:center;padding:20px;}
+  #qBookBox{background:#faf5ea;border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);font-size:14px;color:#23201d;}
+  #qBookBox h3{margin:0 0 10px;font-size:17px;}
+  #qBookBox ul{padding-left:18px;margin:8px 0 14px;line-height:1.55;}
   .q-status{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #d9cfc3;border-radius:8px;background:#fff;}
   @media print{ #qListOverlay, .q-saved-tag{ display:none !important; } }
 
 </style>
+<style media="screen">
+  .btn,button,select,input[type=checkbox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+  .btn{min-height:40px;} .btn:active{transform:scale(.97);} .btn:disabled{opacity:.6;cursor:progress;}
+  .btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c9a227;outline-offset:2px;}
+  .controls{position:relative;}
+  .q-back{display:inline-flex;align-items:center;min-height:40px;margin:-8px 0 6px;color:#d9c7a8;text-decoration:none;font-size:14px;}
+  .q-back:hover{color:#fff;}
+  .controls .sticky-actions{background:#201c1a;margin:6px -30px -30px;padding:12px 30px 14px;z-index:30;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;box-shadow:0 -8px 18px rgba(0,0,0,.35);}
+  .sticky-actions .btn{letter-spacing:1px;padding:10px 16px;white-space:nowrap;}
+  .sticky-actions .q-saved-tag{font-size:13px;}
+  #qListPanel .btn{font-family:system-ui,sans-serif;letter-spacing:0;font-size:13px;color:#3b2f25;border-color:#cdbb9d;border-radius:8px;padding:8px 13px;background:#fff;}
+  #qListPanel .btn:hover{background:#f3ead8;}
+  #qListPanel .btn.q-book,#qBookBox .btn.q-book{background:#2f7d4f;border-color:#2f7d4f;color:#fff;}
+  #qListPanel .btn.q-book:hover{background:#256640;}
+  #qListPanel .btn.q-del{color:#a33;border-color:#e0bcbc;}
+  #qBookBox #qBookOk{font-family:system-ui,sans-serif;letter-spacing:0;color:#3b2f25;background:#fff;border-radius:8px;}
+  .q-list-client,.q-list-meta{font-family:system-ui,sans-serif;}
+  .q-status{min-height:40px;}
+  #qListSearch{width:100%;box-sizing:border-box;font:15px system-ui,sans-serif;padding:10px 12px;border:1px solid #cdbb9d;border-radius:8px;background:#fff;color:#23201d;}
+  #qListFind{padding:10px 20px 4px;}
+  @media (max-width:700px){
+    .controls{padding:18px 16px 20px;}
+    .controls input,.controls select,.controls textarea,#qListSearch{font-size:16px;}
+    .btn{min-height:44px;}
+    .controls .sticky-actions{margin:6px -16px -20px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .sticky-actions .btn{padding:8px 6px;font-size:11.5px;letter-spacing:.4px;}
+    .sticky-actions .q-saved-tag{grid-column:1/-1;text-align:center;}
+    #qListOverlay{padding:0!important;align-items:flex-end!important;}
+    #qListPanel{max-height:92vh;border-radius:18px 18px 0 0;}
+    #qListHead{flex-wrap:wrap;padding:14px 16px;}
+    .q-list-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:14px 6px;}
+    .q-list-row>*{grid-column:span 2;} .q-list-row>.q-status,.q-list-row>.q-book{grid-column:span 3;} .q-list-row>[data-qforever]{grid-column:span 3;}
+    #qListPanel .q-list-row .btn{padding:8px 4px;}
+    .q-list-row>.q-list-main{grid-column:1/-1;}
+    #qListPanel .btn{min-height:44px;}
+  }
+</style>
+<style media="print">#qBookMsg,.q-back{display:none!important;}</style>
 </head>
 <body>
 <div id="qGate"><div class="qg-spin"></div><div>Checking access…</div></div>
@@ -1161,8 +1208,9 @@
 </script>
 
 <div class="controls no-print">
+  <a class="q-back" href="/">&larr; Back to The Archive</a>
   <h1>MERAKI — QUOTATION BUILDER</h1>
-  <p class="sub">Fill in the details below. The document beneath updates automatically to match the package and number of event days you choose. When ready, use Print / Save as PDF. <span id="qBuild" style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#efe4c8;color:#6a5a33;font-size:11px;font-weight:600;">Build 04-Nov-2026 · I</span></p>
+  <p class="sub">Fill in the details below. The document beneath updates automatically to match the package and number of event days you choose. When ready, use Print / Save as PDF. <span id="qBuild" style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#efe4c8;color:#6a5a33;font-size:11px;font-weight:600;">Build 24-Dec-2026 · L</span></p>
 
   <div class="ctrl-row">
     <div class="ctrl-field">
@@ -2546,16 +2594,47 @@
     btn.disabled = false;
   });
 
-  el('qOpenBtn').addEventListener('click', async function(){
+  el('qOpenBtn').addEventListener('click', async function(ev){
+    if (ev && ev.isTrusted) window.qView = 'list';
     if (!QSB) { alert('Not connected.'); return; }
     var ov = el('qListOverlay'), body = el('qListBody');
     body.innerHTML = '<p class="q-list-empty">Loading\u2026</p>';
     ov.style.display = 'flex';
     try {
-      var res = await QSB.from('quotations').select('*').order('updated_at', { ascending: false });
+      var inTrash = (window.qView === 'trash');
+      el('qListTitle').textContent = inTrash ? 'Trash' : 'Saved quotations';
+      el('qTrashBtn').textContent = inTrash ? 'Back to list' : 'Trash';
+      var qq = QSB.from('quotations').select('*');
+      qq = inTrash ? qq.not('deleted_at', 'is', null).order('deleted_at', { ascending: false }) : qq.is('deleted_at', null).order('updated_at', { ascending: false });
+      var res = await qq;
       if (res.error) throw res.error;
       var rows = res.data || [];
-      if (!rows.length) { body.innerHTML = '<p class="q-list-empty">No saved quotations yet.</p>'; return; }
+      if (!rows.length) { body.innerHTML = '<p class="q-list-empty">' + (inTrash ? 'Trash is empty.' : 'No saved quotations yet.') + '</p>'; return; }
+      if (inTrash) {
+        body.innerHTML = '<p class="q-list-empty" style="padding:6px 0 10px;">Deleted quotations stay here until you delete them forever.</p>' + rows.map(function(r){
+          var when = r.deleted_at ? new Date(r.deleted_at).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '';
+          return '<div class="q-list-row"><div class="q-list-main"><div class="q-list-client">' + qEsc(r.client || 'Untitled') + '</div>' +
+            '<div class="q-list-meta">' + (r.total_cost ? '\u20b9' + Number(r.total_cost).toLocaleString('en-IN') + ' \u00b7 ' : '') + 'deleted ' + when + (r.deleted_by ? ' by ' + qEsc(r.deleted_by) : '') + '</div></div>' +
+            '<button type="button" class="btn q-book" data-qrestore="' + r.id + '">Restore</button>' +
+            '<button type="button" class="btn q-del" data-qforever="' + r.id + '">Delete forever</button></div>';
+        }).join('');
+        body.querySelectorAll('[data-qrestore]').forEach(function(b){
+          b.addEventListener('click', async function(){
+            var u = await QSB.from('quotations').update({ deleted_at: null, deleted_by: null }).eq('id', b.getAttribute('data-qrestore'));
+            if (u.error) { alert("Couldn't restore."); return; }
+            el('qOpenBtn').click();
+          });
+        });
+        body.querySelectorAll('[data-qforever]').forEach(function(b){
+          b.addEventListener('click', async function(){
+            if (!confirm('Delete this quotation forever? This cannot be undone.')) return;
+            var d = await QSB.from('quotations').delete().eq('id', b.getAttribute('data-qforever'));
+            if (d.error) { alert("Couldn't delete."); return; }
+            el('qOpenBtn').click();
+          });
+        });
+        return;
+      }
       body.innerHTML = rows.map(function(r){
         var when = r.updated_at ? new Date(r.updated_at).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '';
         return '<div class="q-list-row">' +
@@ -2572,6 +2651,7 @@
           '<select class="q-status" data-qstatus="' + r.id + '" title="Quotation status">' +
             ['Draft','Sent','Accepted','Lost'].map(function(s){ return '<option' + ((r.status || 'Draft') === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
           '</select>' +
+          (r.status === 'Lost' ? '' : '<button type="button" class="btn q-book" data-qbook="' + r.id + '" title="Create the event, crew schedule entry and payment plan">Book event</button>') +
           '<button type="button" class="btn" data-qopen="' + r.id + '">Open</button>' +
           '<button type="button" class="btn" data-qdup="' + r.id + '" title="Make a copy to reuse for another client">Duplicate</button>' +
           '<button type="button" class="btn q-del" data-qdel="' + r.id + '">Delete</button>' +
@@ -2595,7 +2675,19 @@
           try {
             var u = await QSB.from('quotations').update({ status: s.value, updated_by: qWho(), updated_at: new Date().toISOString() }).eq('id', s.getAttribute('data-qstatus'));
             if (u.error) throw u.error;
+            if (s.value === 'Accepted') {
+              var rw = rows.filter(function(r){ return r.id === s.getAttribute('data-qstatus'); })[0];
+              if (rw && confirm('Accepted! Create the event on Crew Schedule, mark the enquiry Booked and set up the payment plan now?')) qBook(rw);
+            }
           } catch (e) { alert("Couldn't change the status."); }
+        });
+      });
+      body.querySelectorAll('[data-qbook]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var rw = rows.filter(function(r){ return r.id === b.getAttribute('data-qbook'); })[0];
+          if (!rw || b.disabled) return;
+          b.disabled = true; var t = b.textContent; b.textContent = 'Booking…';
+          qBook(rw).finally(function(){ b.disabled = false; b.textContent = t; });
         });
       });
       body.querySelectorAll('[data-qdup]').forEach(function(b){
@@ -2626,9 +2718,9 @@
         b.addEventListener('click', async function(){
           var id = b.getAttribute('data-qdel');
           var row = rows.filter(function(r){ return r.id === id; })[0];
-          if (!confirm('Delete the saved quotation for ' + ((row && row.client) || 'this client') + '? This cannot be undone.')) return;
+          if (!confirm('Move the quotation for ' + ((row && row.client) || 'this client') + ' to Trash? You can restore it later.')) return;
           try {
-            var d = await QSB.from('quotations').delete().eq('id', id);
+            var d = await QSB.from('quotations').update({ deleted_at: new Date().toISOString(), deleted_by: qWho() }).eq('id', id);
             if (d.error) throw d.error;
             if (currentQuoteId === id) { currentQuoteId = null; qTag(''); }
             el('qOpenBtn').click();
@@ -2640,8 +2732,146 @@
     }
   });
 
+  function qEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function qMsg(title, lines, extraHtml){
+    var box = el('qBookBox');
+    box.innerHTML = '<h3>' + qEsc(title) + '</h3><ul>' + lines.map(function(l){ return '<li>' + qEsc(l) + '</li>'; }).join('') + '</ul>' + (extraHtml || '') +
+      '<div style="text-align:right;"><button type="button" class="btn" id="qBookOk">Close</button></div>';
+    el('qBookMsg').style.display = 'flex';
+    el('qBookOk').addEventListener('click', function(){ el('qBookMsg').style.display = 'none'; });
+  }
+  function qLocalToday(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function qAddDays(iso, n){ var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  // Roles the quotation does not include are marked "Not required", so Crew Schedule only counts real gaps.
+  function qRoles(d){
+    var map = { 'Traditional Photo': 'photoTraditional', 'Traditional Video': 'cineTraditional', 'Candid Cam': 'photoCandid', 'Cinematic Video': 'cineLead', 'Drone': 'cineDrone', 'Assistant': 'photoAssistant' };
+    var any = qDayCrewText(d), out = {};
+    Object.keys(map).forEach(function(k){ out[k] = any && !String(d[map[k]] || '').trim() ? 'Not required' : ''; });
+    return out;
+  }
+  function qDayCrewText(d){
+    var parts = [d.photoTraditional, d.photoCandid, d.photoAssistant, d.cineLead, d.cineTraditional, d.cineDrone, d.cineSelfie].filter(function(x){ return x && String(x).trim(); });
+    return parts.join(', ');
+  }
+  // Booking: turns an accepted quotation into an enquiry (Booked), a Crew Schedule event and a payment plan.
+  // Each step is safe to repeat: it looks for what it made last time instead of creating duplicates.
+  async function qBook(row){
+    var snap = row.snapshot || {}, f = snap.fields || {};
+    var ds = (snap.days || []).filter(function(d){ return d && d.date; }).sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+    if (!ds.length) { qMsg('Add event dates first', ['This quotation has no event dates yet.', 'Open it, add the dates, save, then tap Book event.']); return; }
+    var k = EVENT_TYPES[f.eventType] ? f.eventType : 'wedding';
+    var typeLabel = (k === 'other' && f.eventCustom) ? f.eventCustom : EVENT_TYPES[k].label;
+    var client = (row.client || 'Untitled').trim();
+    var done = [], notes = [];
+    var undated = (snap.days || []).filter(function(d){ return d && !d.date && String(d.event || '').trim(); }).map(function(d){ return String(d.event).trim(); });
+    var fns = ds.map(function(d){ return { name: String(d.event || '').trim(), date: d.date, venue: '' }; });
+    // 1. Enquiry
+    try {
+      var er = await QSB.from('enquiries').select('*');
+      if (er.error) throw er.error;
+      var key = client.toLowerCase();
+      var list = er.data || [];
+      var ex = list.filter(function(e){ return e.id === 'enq_' + row.id; })[0] ||
+               list.filter(function(e){ return (e.client || '').trim().toLowerCase() === key && e.stage !== 'Lost'; })[0];
+      var today = qLocalToday();
+      var logLine = { date: today, text: 'Booked from quotation' + (row.doc_no ? ' ' + row.doc_no : ''), by: qWho() };
+      if (ex) {
+        var wasBooked = ex.stage === 'Booked';
+        var up = await QSB.from('enquiries').update({
+          stage: 'Booked', quoted: row.total_cost || ex.quoted, event_date: ex.event_date || ds[0].date,
+          event_type: ex.event_type || typeLabel, next_followup: null,
+          functions: (Array.isArray(ex.functions) && ex.functions.length) ? ex.functions : fns,
+          log: (Array.isArray(ex.log) ? ex.log : []).concat(wasBooked ? [] : [logLine]),
+          updated_by: qWho(), updated_at: new Date().toISOString()
+        }).eq('id', ex.id);
+        if (up.error) throw up.error;
+        done.push(wasBooked ? 'Enquiry was already Booked' : 'Existing enquiry moved to Booked');
+      } else {
+        var ins = await QSB.from('enquiries').insert({
+          id: 'enq_' + row.id, client: client, source: 'Other', event_type: typeLabel, event_date: ds[0].date, venue: '',
+          stage: 'Booked', budget: null, quoted: row.total_cost || null, next_followup: null, lost_reason: '',
+          notes: 'Created from quotation' + (row.doc_no ? ' ' + row.doc_no : ''), log: [logLine], functions: fns,
+          updated_by: qWho(), updated_at: new Date().toISOString()
+        });
+        if (ins.error) throw ins.error;
+        done.push('New enquiry added as Booked');
+      }
+    } catch (e) { notes.push('Enquiry step failed: ' + (e.message || e)); }
+    // 2. Crew Schedule event (re-read right before writing so nobody's edits are lost)
+    try {
+      var cr = await QSB.from('crew_roster_data').select('events').eq('id', 'main').single();
+      if (cr.error) throw cr.error;
+      var evs = Array.isArray(cr.data.events) ? cr.data.events : [];
+      if (evs.some(function(e){ return e.quoteId === row.id; })) {
+        done.push('Already on Crew Schedule');
+      } else {
+        var maxN = 0;
+        evs.forEach(function(e){ var m = /^CS-(\d+)$/.exec(e.refCode || ''); if (m) maxN = Math.max(maxN, Number(m[1])); });
+        var plan = ds.map(function(d, i){ return 'Day ' + (i + 1) + ' (' + d.date + ') ' + String(d.event || '').trim() + ': ' + (qDayCrewText(d) || 'crew not specified'); }).join('\n');
+        var ev = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          refCode: 'CS-' + String(Math.max(maxN, evs.length) + 1).padStart(4, '0'),
+          title: client + (k === 'wedding' ? '' : ' \u2014 ' + typeLabel), eventType: k === 'other' ? (f.eventCustom || 'Other') : typeLabel,
+          status: 'Confirmed', venue: '', notes: 'Crew plan from quotation:\n' + plan + (undated.length ? '\nDate not fixed yet: ' + undated.join(', ') : ''), quoteId: row.id,
+          contactPerson: '', contactNumber: '', rentalFrom: '', rentalStatus: '',
+          days: ds.map(function(d){
+            return { date: d.date, time: '', function: String(d.event || '').trim(),
+              roles: qRoles(d) };
+          })
+        };
+        evs.push(ev);
+        var wr = await QSB.from('crew_roster_data').update({ events: evs, updated_by: qWho(), updated_at: new Date().toISOString() }).eq('id', 'main');
+        if (wr.error) throw wr.error;
+        done.push('Crew Schedule event ' + ev.refCode + ' created (' + ds.length + ' day' + (ds.length > 1 ? 's' : '') + ') \u2014 assign the crew there');
+      }
+    } catch (e) { notes.push('Crew Schedule step failed: ' + (e.message || e)); }
+    if (undated.length) done.push('No date yet, so not added: ' + undated.join(', '));
+    // 3. Payment plan (admin only; skipped if this client already has one)
+    try {
+      var total = Number(row.total_cost) || 0;
+      var pr = (snap.payRows || []).filter(function(p){ return p && Number(p.pct) > 0; });
+      if (total && pr.length) {
+        var pe = await QSB.from('client_payments').select('id,client');
+        if (pe.error) throw pe.error;
+        var has = (pe.data || []).some(function(p){ return (p.client || '').trim().toLowerCase() === client.toLowerCase(); });
+        if (has) { done.push('Payment plan already exists'); }
+        else {
+          var left = total;
+          var prow = pr.map(function(p, i){
+            var amt = i === pr.length - 1 ? left : Math.round(total * Number(p.pct) / 100);
+            left -= amt;
+            var lb = String(p.label || ('Installment ' + (i + 1))), end = ds[ds.length - 1].date;
+            var due = /book|advance/i.test(lb) || (i === 0 && pr.length > 1) ? qLocalToday() : (/deliver/i.test(lb) ? qAddDays(end, 21) : qAddDays(end, 1));
+            return { id: 'pay_' + row.id + '_' + i, client: client, label: lb, amount: amt, due_date: due,
+              sort: i, updated_by: qWho(), updated_at: new Date().toISOString() };
+          });
+          var pi = await QSB.from('client_payments').insert(prow);
+          if (pi.error) throw pi.error;
+          done.push('Payment plan created (' + prow.length + ' installments with due dates) \u2014 mark the advance paid if you have it');
+        }
+      }
+    } catch (e) { notes.push('Payment plan not created (admin only, or a database error).'); }
+    // 4. Client confirmation message
+    var dateTxt = ds.map(function(d){ return d.date.split('-').reverse().join('-') + (d.event ? ' \u2013 ' + String(d.event).trim() : ''); }).join('\n');
+    var wa = 'Namaste ' + client + ' ji \ud83d\ude4f\n\nThank you for choosing Meraki We Capture Memories! Your ' + typeLabel.toLowerCase() + ' coverage is confirmed:\n\n' + dateTxt +
+      (row.total_cost ? '\n\nPackage: \u20b9' + Number(row.total_cost).toLocaleString('en-IN') : '') + '\n\nWe will share the crew details closer to the date. Looking forward to capturing your memories \u2764\ufe0f';
+    var link = '<p style="margin:0 0 12px;"><a class="btn" style="text-decoration:none;display:inline-block;background:#25d366;color:#fff;border-color:#25d366;" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(wa) + '">Send confirmation on WhatsApp</a></p>';
+    qMsg(notes.length ? 'Booked, with a few problems' : 'Booked \u2714', done.concat(notes), link);
+  }
+
   // The overlay markup sits after this script, so bind its buttons once the page is parsed.
   document.addEventListener('DOMContentLoaded', function(){
+    el('qTrashBtn').addEventListener('click', function(){ window.qView = (window.qView === 'trash') ? 'list' : 'trash'; el('qOpenBtn').click(); });
+    el('qListClose').addEventListener('click', function(){ window.qView = 'list'; });
+    function qFilter(){
+      var q = el('qListSearch').value.trim().toLowerCase();
+      el('qListBody').querySelectorAll('.q-list-row').forEach(function(r){
+        r.style.display = !q || r.querySelector('.q-list-main').textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+      });
+    }
+    el('qListSearch').addEventListener('input', qFilter);
+    new MutationObserver(qFilter).observe(el('qListBody'), { childList: true });
+
     el('qListClose').addEventListener('click', function(){ el('qListOverlay').style.display = 'none'; });
     el('qListOverlay').addEventListener('click', function(e){ if (e.target.id === 'qListOverlay') el('qListOverlay').style.display = 'none'; });
     el('qNewBtn').addEventListener('click', function(){
@@ -2777,15 +3007,18 @@
 
 })();
 </script>
+<div id="qBookMsg"><div id="qBookBox"></div></div>
 <div id="qListOverlay" style="display:none;">
   <div id="qListPanel">
     <div id="qListHead">
-      <h2>Saved quotations</h2>
+      <h2 id="qListTitle">Saved quotations</h2>
       <div style="display:flex;gap:8px;">
+        <button type="button" class="btn" id="qTrashBtn">Trash</button>
         <button type="button" class="btn" id="qNewBtn">Start new</button>
         <button type="button" class="btn" id="qListClose">Close</button>
       </div>
     </div>
+    <div id="qListFind"><input type="search" id="qListSearch" placeholder="Search client name…" aria-label="Search saved quotations"></div>
     <div id="qListBody"></div>
   </div>
 </div>
