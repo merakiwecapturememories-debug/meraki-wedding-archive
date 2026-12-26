@@ -2305,6 +2305,58 @@
     #bulkBar{left:8px;right:8px;transform:none;bottom:calc(76px + env(safe-area-inset-bottom));display:none;flex-wrap:wrap;} #bulkBar b{flex:1 0 100%;} #bulkBar button{flex:1;min-height:44px;padding:7px 6px;}
   }
 </style>
+<style>
+  /* ===================== MY WORK: plain cards for the crew ===================== */
+  body.is-emp #statsRoot{display:none!important;}
+  body.is-emp #workRoot{margin-top:22px;}
+  body.is-view #viewSchedule>.toolbar-panel{display:none;}
+  .mw-done{padding:14px 16px;border-top:1px solid var(--line);} .mw-done:first-child{border-top:0;} .mw-done .ros-chk-btn.is-big{width:100%;min-height:48px;margin-top:10px;font-size:15.5px;}
+  .mw-h{font-size:17px;font-weight:700;margin:22px 0 10px;color:var(--ink);} .mw-h:first-child{margin-top:4px;}
+  .mw-h span{display:block;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:1px;}
+  .mw-card,.mw-list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card);max-width:620px;}
+  .mw-top{background:var(--wine);color:#fff;padding:14px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .mw-top b{font-size:24px;letter-spacing:-.02em;} .mw-top span{font-size:15px;}
+  .mw-body{padding:16px 18px 18px;}
+  .mw-name strong{display:block;font-size:16px;line-height:1.3;} .mw-name small{display:block;font-size:14px;color:var(--ink-soft);margin-top:2px;}
+  .mw-name.big strong{font-size:21px;letter-spacing:-.01em;} .mw-name.big small{font-size:17px;} .mw-name .mw-mine{color:var(--wine-fg);font-weight:600;}
+  .mw-role{margin:14px 0 4px;background:var(--wine-tint);border-radius:12px;padding:12px 14px;} .mw-role span{display:block;font-size:13px;color:var(--ink-soft);} .mw-role b{font-size:19px;color:var(--wine-dark);}
+  .mw-line{padding:11px 0;border-bottom:1px solid var(--line);}
+  .mw-line>span{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:2px;} .mw-line>div{line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;} .mw-line em{font-style:normal;color:var(--ink-muted);}
+  .mw-btn{flex-shrink:0;display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--wine-fg);font:inherit;font-size:14px;font-weight:600;text-decoration:none;}
+  .mw-mates{padding-top:12px;} .mw-mates>span{font-size:14px;color:var(--ink-soft);}
+  .mw-mates ul{list-style:none;margin:4px 0 0;padding:0;} .mw-mates li{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15.5px;} .mw-mates li b{font-weight:600;text-transform:capitalize;} .mw-mates li span{flex:1;color:var(--ink-soft);font-size:14px;}
+  .mw-note{margin:12px 0 0;padding:10px 12px;background:var(--card-sunken);border-radius:10px;font-size:14.5px;white-space:pre-line;}
+  .mw-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .mw-flag{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px;padding:3px 10px;border-radius:20px;background:var(--amber-tint);color:var(--amber);} .mw-flag.bad{background:var(--danger-tint);color:var(--danger);}
+  .mw-row{border-top:1px solid var(--line);} .mw-row:first-child{border-top:0;}
+  .mw-row summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:68px;} .mw-row summary::-webkit-details-marker{display:none;}
+  .mw-row summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--ink-muted);border-bottom:2px solid var(--ink-muted);transform:rotate(45deg);margin:0 4px 4px auto;flex-shrink:0;} .mw-row[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px;}
+  .mw-row .mw-body{padding-top:0;}
+  .mw-date{width:50px;flex-shrink:0;text-align:center;background:var(--card-sunken);border-radius:12px;padding:6px 0;} .mw-date b{display:block;font-size:20px;line-height:1.1;} .mw-date i{font-style:normal;font-size:12px;color:var(--ink-soft);}
+  .mw-name{min-width:0;}
+  .mw-none{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 18px;text-align:center;max-width:620px;} .mw-none b{display:block;font-size:17px;} .mw-none span{color:var(--ink-soft);}
+  .ros-day-venue{width:100%;box-sizing:border-box;margin:8px 0 10px;font:inherit;font-size:13.5px;min-height:40px;padding:8px 10px;border:1px solid var(--ros-border);border-radius:8px;}
+  .ros-past-section .mw-list{margin-top:10px;}
+</style>
+<style>
+  .ex-block{margin:14px 0 12px;} select.ex-in{padding-right:36px;text-overflow:ellipsis;} .ex-h{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);} .ex-h b{color:var(--ink);font-size:15.5px;}
+  .ex-add{width:100%;min-height:46px;margin-top:8px;border:1.5px dashed var(--line-strong);border-radius:12px;background:var(--card);color:var(--wine-fg);font:inherit;font-size:15px;font-weight:600;}
+  .ex-add.big{max-width:620px;border-style:solid;background:var(--wine);border-color:var(--wine);color:#fff;margin:12px 0;display:block;}
+  .ex-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .ex-list .ex-row,.ex-group .ex-row{padding:12px 16px;} .ex-list .ex-row:last-child,.ex-group .ex-row:last-child{border-bottom:0;}
+  .ex-main{flex:1;min-width:180px;font-size:14.5px;} .ex-main b{font-size:16.5px;} .ex-main small{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .ex-tag{font-style:normal;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;margin-left:6px;background:var(--card-sunken);color:var(--ink-soft);white-space:nowrap;} .ex-tag.ok{background:var(--ok-tint);color:var(--ok);} .ex-tag.wait{background:var(--amber-tint);color:var(--amber);} .ex-tag.bad{background:var(--danger-tint);color:var(--danger);}
+  .ex-acts{display:flex;gap:6px;} .ex-b{min-height:38px;padding:7px 13px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;} .ex-b.go{background:var(--ok);border-color:var(--ok);color:#fff;}
+  .ex-total{max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-card);} .ex-total span{display:block;color:var(--ink-soft);font-size:14px;} .ex-total b{font-size:30px;letter-spacing:-.02em;}
+  .ex-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0;} .ex-bar .ex-add{width:auto;margin:0;padding:0 18px;min-height:42px;}
+  .ex-seg{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;} .ex-seg button{border:0;background:var(--card);font:inherit;font-size:14px;font-weight:600;padding:9px 16px;min-height:42px;color:var(--ink-soft);} .ex-seg button.on{background:var(--wine-tint);color:var(--wine-dark);}
+  .ex-group{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;} .ex-group summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:54px;flex-wrap:wrap;} .ex-group summary::-webkit-details-marker{display:none;}
+  .ex-group summary strong{font-size:16px;text-transform:capitalize;} .ex-group summary span{color:var(--ink-soft);font-size:13.5px;flex:1;} .ex-group summary b{color:var(--amber);font-size:15px;} .ex-group summary em{font-style:normal;color:var(--ok);font-size:14px;font-weight:600;} .ex-group[open] summary{border-bottom:1px solid var(--line);}
+  .ex-all{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card-sunken);}
+  .ex-l{display:block;font-size:14px;font-weight:600;margin:14px 0 6px;} .ex-amt{display:flex;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:12px;padding:0 14px;} .ex-amt span{font-size:26px;color:var(--ink-soft);} .ex-amt input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:30px;font-weight:700;padding:10px 0;background:none;color:var(--ink);} .ex-amt:focus-within{border-color:var(--wine);}
+  .ex-chips{display:flex;flex-wrap:wrap;gap:8px;} .ex-chips button{min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);font:inherit;font-size:15px;color:var(--ink);} .ex-chips button.on{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600;}
+  .ex-in{width:100%;box-sizing:border-box;min-height:46px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:10px;background-color:var(--card);color:var(--ink);}
+</style>
 </head>
 
 <body>
@@ -2609,6 +2661,7 @@
     </div>
     <nav class="ros-tabs" id="ros-tabs">
       <button type="button" class="ros-tab-btn ros-active" data-view="my">My Schedule</button>
+      <button type="button" class="ros-tab-btn" data-view="exp">Expenses</button>
       <button type="button" class="ros-tab-btn" data-view="all">All Events</button>
       <button type="button" class="ros-tab-btn" data-view="avail">Availability</button>
       <button type="button" class="ros-tab-btn" data-view="approve" id="rosApproveTab" style="display:none">Approvals<span class="ros-tab-badge" id="rosApproveBadge"></span></button>
@@ -2930,6 +2983,111 @@
 <div id="toastHost" role="status" aria-live="polite"></div>
 
 
+<script>
+/* ===================== SHOOT EXPENSES: each person enters their own, admin settles per person ===================== */
+const EXP = { rows:[], at:0, busy:false, group:'person', done:false };
+const EXP_CATS = ['Travel','Petrol','Food','Hotel','Equipment','Other'];
+async function expLoad(force){
+  if(!currentUser || EXP.busy || (!force && Date.now() - EXP.at < 30000)) return;
+  EXP.busy = true; EXP.at = Date.now(); const uid0 = currentUser.id;
+  const r = await sb.from('shoot_expenses').select('*').order('created_at', { ascending:false });
+  EXP.busy = false;
+  if(r.error || !currentUser || currentUser.id !== uid0) return;
+  const changed = JSON.stringify(r.data) !== JSON.stringify(EXP.rows); EXP.rows = r.data || [];
+  if(changed) expRedraw();
+}
+function expRedraw(){
+  if(document.body.dataset.view === 'schedule' && rosInitialized) renderContent();
+  if(document.body.dataset.view === 'dashboard'){ if(isAdmin()){ if(window.workRender) window.workRender(); } else renderDashboard(); }
+}
+const expSum = l => l.reduce((s,x) => s + Number(x.amount || 0), 0);
+const expOwed = x => x.status === 'pending' && x.paid_from === 'own';
+const expMine = () => EXP.rows.filter(x => currentUser && x.user_id === currentUser.id);
+function expTag(x){
+  if(x.status === 'rejected') return '<i class="ex-tag bad">Not accepted</i>';
+  if(x.paid_from === 'studio') return '<i class="ex-tag">Studio money</i>';
+  return x.status === 'settled' ? '<i class="ex-tag ok">Paid back</i>' : '<i class="ex-tag wait">To be paid back</i>';
+}
+function expRow(x, o){
+  o = o || {};
+  const bits = [o.shoot ? x.event_title : '', x.shoot_date ? fmtDate(x.shoot_date) : '', o.person ? x.spent_by : '', x.note].filter(Boolean).map(escapeHtml).join(' · ');
+  const btn = (a, t, c) => '<button type="button" class="ex-b ' + (c || '') + '" data-ex="' + a + '" data-id="' + escapeHtml(x.id) + '">' + t + '</button>';
+  const acts = o.admin
+    ? (x.status === 'pending' ? (x.paid_from === 'own' ? btn('settle','Paid back','go') : '') + btn('reject','Not accepted') : btn('reopen','Undo'))
+    : (x.status === 'pending' ? btn('del','Remove') : '');
+  return '<div class="ex-row"><div class="ex-main"><b>₹' + Number(x.amount).toLocaleString('en-IN') + '</b> <span>' + escapeHtml(x.category) + '</span>' + expTag(x) + (bits ? '<small>' + bits + '</small>' : '') + '</div>' + (acts ? '<div class="ex-acts">' + acts + '</div>' : '') + '</div>';
+}
+/* Inside a shoot card: my expenses for that day and the add button. */
+function expBlock(ev, day){
+  if(!currentUser || !state.selfName || state.selfName !== state.myName || ev.status === 'Cancelled') return '';
+  const l = expMine().filter(x => x.event_id === ev.id && x.shoot_date === day.date);
+  return '<div class="ex-block">' + (l.length ? '<div class="ex-h">Your expenses <b>' + inr(expSum(l)) + '</b></div>' + l.map(x => expRow(x)).join('') : '') +
+    '<button type="button" class="ex-add" data-ex="add" data-id="' + escapeHtml(ev.id) + '" data-date="' + escapeHtml(day.date) + '">+ Add expense</button></div>';
+}
+/* The Expenses tab. */
+function expTabHtml(){
+  const addBtn = '<button type="button" class="ex-add big" data-ex="add">+ Add expense</button>';
+  if(!isAdmin()){
+    const l = expMine(), owe = l.filter(expOwed);
+    return '<div class="ex-total"><span>You will get back</span><b>' + inr(expSum(owe)) + '</b></div>' + addBtn +
+      (l.length ? '<h2 class="mw-h">Your expenses</h2><div class="mw-list ex-list">' + l.map(x => expRow(x, { shoot:true })).join('') + '</div>' : '<div class="mw-none"><b>No expenses yet</b><span>Spent money on a shoot? Add it here.</span></div>');
+  }
+  const l = EXP.rows, owe = l.filter(expOwed), g = {};
+  l.forEach(x => { const k = EXP.group === 'person' ? x.spent_by.trim().toLowerCase() : x.event_id; (g[k] = g[k] || []).push(x); });
+  const groups = Object.values(g).sort((a,b) => expSum(b.filter(expOwed)) - expSum(a.filter(expOwed)));
+  return '<div class="ex-total"><span>To pay back to the team</span><b>' + inr(expSum(owe)) + '</b></div>' +
+    '<div class="ex-bar"><div class="ex-seg"><button type="button" data-ex="group" data-id="person" class="' + (EXP.group === 'person' ? 'on' : '') + '">By employee</button><button type="button" data-ex="group" data-id="shoot" class="' + (EXP.group === 'shoot' ? 'on' : '') + '">By shoot</button></div>' + addBtn + '</div>' +
+    (groups.length ? groups.map(rows => {
+      const p = EXP.group === 'person', o = rows.filter(expOwed), key = p ? rows[0].spent_by.trim().toLowerCase() : rows[0].event_id;
+      const open = o.length || EXP['o' + key];
+      return '<details class="ex-group"' + (open ? ' open' : '') + '><summary><strong>' + escapeHtml(p ? rows[0].spent_by : rows[0].event_title) + '</strong><span>Spent ' + inr(expSum(rows.filter(x => x.status !== 'rejected'))) + '</span>' +
+        (o.length ? '<b>' + inr(expSum(o)) + ' to pay</b>' : '<em>All clear</em>') + '</summary>' +
+        (p && o.length > 1 ? '<div class="ex-all"><button type="button" class="ex-b go" data-ex="settleall" data-id="' + escapeHtml(key) + '">Mark all ' + inr(expSum(o)) + ' paid back</button></div>' : '') +
+        rows.map(x => expRow(x, { admin:true, shoot:p, person:!p })).join('') + '</details>';
+    }).join('') : '<div class="mw-none"><b>No expenses yet</b><span>When a team member adds one, it shows here under their name.</span></div>');
+}
+function expAdd(evId, date){
+  const evs = isAdmin() ? dashRoster.events : dashRoster.events.filter(e => (e.days || []).some(d => state.selfName && dayHasCrew(d, state.selfName)));
+  const list = []; evs.filter(e => e.status !== 'Cancelled').forEach(e => { const ds = (e.days || []).filter(d => d.date && (isAdmin() || dayHasCrew(d, state.selfName))); ds.forEach(d => list.push({ e, d })); });
+  const t = todayISO(); list.sort((a,b) => Math.abs(diffDays(a.d.date, t)) - Math.abs(diffDays(b.d.date, t)));
+  if(!list.length){ toast(isAdmin() ? 'Add a shoot to Crew Schedule first.' : 'You have no shoots yet, so there is nothing to add an expense to.', true); return; }
+  let cat = 'Travel', from = 'own';
+  const seg = (name, arr, v) => '<div class="ex-chips" data-seg="' + name + '">' + arr.map(a => '<button type="button" data-v="' + a[0] + '" class="' + (a[0] === v ? 'on' : '') + '" aria-pressed="' + (a[0] === v) + '">' + a[1] + '</button>').join('') + '</div>';
+  const ov = cmOverlay('<h3>Add expense</h3>' +
+    '<label class="ex-l" for="exAmt">How much?</label><div class="ex-amt"><span>₹</span><input id="exAmt" type="number" inputmode="decimal" min="1" step="any" placeholder="0"></div>' +
+    '<span class="ex-l">What for?</span>' + seg('cat', EXP_CATS.map(c => [c,c]), cat) +
+    '<span class="ex-l">Whose money?</span>' + seg('from', [['own', isAdmin() ? 'Their own' : 'My own money'],['studio','Studio money']], from) +
+    (isAdmin() ? '<label class="ex-l" for="exWho">Who spent it?</label><select id="exWho" class="ex-in">' + dashRoster.crew.map(c => '<option>' + escapeHtml(c.name) + '</option>').join('') + '</select>' : '') +
+    '<label class="ex-l" for="exShoot">Which shoot?</label><select id="exShoot" class="ex-in">' + list.map((x,i) => '<option value="' + i + '"' + (x.e.id === evId && x.d.date === date ? ' selected' : '') + '>' + escapeHtml(fmtDate(x.d.date) + ' · ' + x.e.title + (x.d.function ? ' · ' + x.d.function : '')) + '</option>').join('') + '</select>' +
+    '<label class="ex-l" for="exNote">Note (optional)</label><input id="exNote" class="ex-in" maxlength="200" placeholder="e.g. Taxi to Ambikapur">' +
+    '<div class="cm-foot"><button type="button" class="wk-b" data-cm-close>Cancel</button><button type="button" class="wk-b go" id="exSave">Save expense</button></div>');
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-seg] button'); if(!b) return; const s = b.parentElement; [...s.children].forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); }); if(s.dataset.seg === 'cat') cat = b.dataset.v; else from = b.dataset.v; });
+  const $ = id => document.getElementById(id);
+  setTimeout(() => $('exAmt') && $('exAmt').focus(), 60);
+  $('exSave').onclick = async function(){
+    const amt = Math.round(Number($('exAmt').value) * 100) / 100;
+    if(!(amt > 0) || amt >= 10000000){ $('exAmt').focus(); toast('Enter the amount.', true); return; }
+    const x = list[Number($('exShoot').value)]; this.disabled = true; this.textContent = 'Saving…';
+    const r = await sb.from('shoot_expenses').insert({ user_id:currentUser.id, event_id:x.e.id, event_title:x.e.title || 'Shoot', shoot_date:x.d.date, spent_by:isAdmin() ? $('exWho').value : state.selfName, category:cat, amount:amt, paid_from:from, note:$('exNote').value.trim() });
+    if(r.error){ this.disabled = false; this.textContent = 'Save expense'; toast("Couldn't save. Check the internet and try again.", true); return; }
+    ov.remove(); toast(inr(amt) + ' saved'); await expLoad(true); expRedraw();
+  };
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-ex]'); if(!b || b.disabled) return;
+  const a = b.dataset.ex, id = b.dataset.id;
+  if(a === 'add') return expAdd(id, b.dataset.date);
+  if(a === 'group'){ EXP.group = id; return renderContent(); }
+  const run = async (q, msg) => { const r = await q; if(r.error){ toast("Couldn't save. Try again.", true); return; } toast(msg); await expLoad(true); expRedraw(); };
+  const x = EXP.rows.find(r => r.id === id), T = sb.from('shoot_expenses'), stamp = s => ({ status:s, settled_by:s === 'pending' ? null : whoAmI(), settled_at:s === 'pending' ? null : new Date().toISOString() });
+  if(a === 'del' && x) askConfirm('Remove this expense?', inr(x.amount) + ' for ' + x.category + ' will be removed.', () => run(T.delete().eq('id', id), 'Removed'), 'Remove');
+  else if(a === 'settle' && x){ b.disabled = true; EXP['o' + x.spent_by.trim().toLowerCase()] = true; EXP['o' + x.event_id] = true; run(T.update(stamp('settled')).eq('id', id), inr(x.amount) + ' marked paid back'); }
+  else if(a === 'reopen'){ b.disabled = true; run(T.update(stamp('pending')).eq('id', id), 'Changed back'); }
+  else if(a === 'reject' && x) askConfirm('Not accept this expense?', x.spent_by + ' will see “Not accepted” on this ' + inr(x.amount) + '.', () => run(T.update(stamp('rejected')).eq('id', id), 'Marked not accepted'), 'Not accepted');
+  else if(a === 'settleall'){ const l = EXP.rows.filter(r => expOwed(r) && r.spent_by.trim().toLowerCase() === id); EXP['o' + id] = true;
+    askConfirm('Paid back ' + inr(expSum(l)) + ' to ' + l[0].spent_by + '?', 'This only marks ' + l.length + ' expenses as paid. The app does not send any money.', () => run(T.update(stamp('settled')).in('id', l.map(r => r.id)), 'Marked paid back'), 'Yes, paid'); }
+});
+</script>
 <script>
 /* =========================================================================
    BACKEND CONFIG — fill these in before deploying.
@@ -3542,7 +3700,7 @@ sb.auth.onAuthStateChange((event, session) => {
     loadData().then(startBackgroundSync);
     startIdleTimer();
   } else {
-    currentUser = null;
+    currentUser = null; EXP.rows = []; EXP.at = 0;
     if(pollTimer) clearInterval(pollTimer);
     stopIdleTimer();
     showAuthGate();
@@ -5566,9 +5724,36 @@ document.getElementById('calNext').addEventListener('click', () => { calCursor.s
 document.getElementById('calToday').addEventListener('click', () => { calCursor = new Date(); drawCalendar(); });
 
 // ---- Dashboard: an at-a-glance overview, distinct from the raw Drive registry list ----
+// Employees see their own shoots first, in plain words. Storage and archive numbers stay with the admin.
+let empHomeHtml = '';
+function renderEmployeeHome(body){
+  if(document.body.dataset.view && document.body.dataset.view !== 'dashboard') return;
+  state.events = dashRoster.events; state.crew = dashRoster.crew; rosRemember('events'); rosRemember('crew');
+  syncMyNameFromLoggedInUser(); expLoad(false);
+  const month = new Date().toLocaleDateString('en-IN', { month:'long', year:'numeric' });
+  const html = (state.crew.length ? myScheduleHtml() : '') +
+    `<h2 class="mw-h">All studio shoots, ${escapeHtml(month)}</h2><section class="dash-card">${buildCalendarGrid(new Date(), { rosterEvents: dashRoster.events })}</section>`;
+  if(html === empHomeHtml && body.innerHTML) return; // keep opened rows open
+  empHomeHtml = html; body.innerHTML = html;
+}
+document.getElementById('dashboardBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-action]'); if(!b || isAdmin()) return;
+  const a = b.getAttribute('data-action');
+  if(a.startsWith('chk-self')){ await handleCheckAction(b, a); await loadDashRoster(); renderDashboard(); }
+  else if(a === 'edit-event'){ switchView('schedule'); await initRoster(); rosOpenEventModal(state.events.find(x => x.id === b.getAttribute('data-id'))); }
+});
 function renderDashboard(){
   const body = document.getElementById('dashboardBody');
   if(!body) return;
+  const work = document.getElementById('workRoot'), stats = document.getElementById('statsRoot');
+  document.body.classList.toggle('is-emp', !isAdmin()); document.body.classList.toggle('is-view', !canManageSchedule());
+  if(!isAdmin()){
+    if(work && work.previousElementSibling !== body) body.after(work);
+    renderEmployeeHome(body);
+    if(window.workRender) window.workRender();
+    return;
+  }
+  if(work && stats && stats.previousElementSibling !== work) stats.before(work);
 
   const drives = data.drives;
   const events = data.events;
@@ -6999,6 +7184,12 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     return state.crew.find(function (c) { return c.name.trim().toLowerCase() === t; }) || null;
   }
   function telHref(phone) { var d = String(phone || '').replace(/[^\d+]/g, ''); return d ? 'tel:' + d : ''; }
+  function placeOf(ev, day) { return String((day && day.venue) || ev.venue || '').trim(); }
+  function allPlaces(ev) {
+    var seen = [];
+    (ev.days || []).forEach(function (d) { var p = placeOf(ev, d); if (p && seen.indexOf(p) === -1) seen.push(p); });
+    return seen.length ? seen.join(', ') : (ev.venue || '');
+  }
   function mapsHref(venue) { return venue ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(venue) : ''; }
   // Every assignment on one date across all events (cancelled events don't count).
   // skipEventId leaves out the event being edited, so it never clashes with itself.
@@ -7035,7 +7226,8 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     var lines = [];
     lines.push('*' + (ev.title || 'Shoot') + '*' + (day.function ? ' — ' + day.function : ''));
     lines.push('📅 ' + formatDate(day.date) + (day.time ? '  ·  Call time ' + formatTime(day.time) : ''));
-    if (ev.venue) lines.push('📍 ' + ev.venue + '\n' + mapsHref(ev.venue));
+    var place = placeOf(ev, day);
+    if (place) lines.push('📍 ' + place + '\n' + mapsHref(place));
     var crewLines = [];
     ROLE_KEYS.forEach(function (role) {
       var names = namesInRoleValue(day.roles && day.roles[role]);
@@ -7110,7 +7302,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
   }
   function eventMatchesSearch(ev, q) {
     if ((ev.title || '').toLowerCase().indexOf(q) !== -1) return true;
-    if ((ev.venue || '').toLowerCase().indexOf(q) !== -1) return true;
+    if (allPlaces(ev).toLowerCase().indexOf(q) !== -1) return true;
     if ((ev.eventType || '').toLowerCase().indexOf(q) !== -1) return true;
     if ((ev.rentalFrom || '').toLowerCase().indexOf(q) !== -1) return true;
     return (ev.days || []).some(function (day) {
@@ -7324,10 +7516,10 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     if (st === 'approved') return '<div class="ros-chk is-ok">✓ Work approved' + (ch.by ? ' by ' + escapeHtml(ch.by) : '') + '</div>';
     if (st === 'rejected') return '<div class="ros-chk is-bad">✕ Not approved' + (ch.note ? ': ' + escapeHtml(ch.note) : '') +
       (isSelf ? '<button type="button" class="ros-chk-btn" data-action="chk-self-done"' + attrs + '>Mark done again</button>' : '') + '</div>';
-    if (st === 'done') return '<div class="ros-chk is-wait">⏳ Marked done — waiting for approval' +
+    if (st === 'done') return '<div class="ros-chk is-wait">⏳ Done. Waiting for Meraki to check' +
       (isSelf ? '<button type="button" class="ros-link-btn" data-action="chk-self-undo"' + attrs + '>Undo</button>' : '') + '</div>';
     return isSelf
-      ? '<button type="button" class="ros-chk-btn is-big" data-action="chk-self-done"' + attrs + '>✓ I’ve completed my work</button>'
+      ? '<button type="button" class="ros-chk-btn is-big" data-action="chk-self-done"' + attrs + '>✓ Yes, my work is done</button>'
       : '<div class="ros-chk is-pend">Not marked done yet</div>';
   }
 
@@ -7508,7 +7700,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     var apTab = document.getElementById('rosApproveTab');
     if (apTab) apTab.style.display = canManageSchedule() ? '' : 'none';
     if (!canManageSchedule()) { btn.style.display = 'none'; return; }
-    btn.style.display = '';
+    btn.style.display = state.view === 'exp' ? 'none' : '';
     if (state.view === 'crew') { btn.textContent = '+ Add crew member'; btn.onclick = function () { openCrewModal(null); }; }
     else { btn.textContent = '+ New event'; btn.onclick = function () { rosOpenEventModal(null); }; }
   }
@@ -7516,9 +7708,11 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
   /* ---------- ros-content router ---------- */
   function renderContent() {
     setTimeout(updateApproveBadge, 0);
+    if (state.view === 'exp' || state.view === 'my') setTimeout(function () { expLoad(false); }, 0);
     var el = document.getElementById('ros-content');
     if (state.view === 'my') { el.innerHTML = myScheduleHtml(); }
     else if (state.view === 'crew') { el.innerHTML = crewTabHtml(); }
+    else if (state.view === 'exp') { el.innerHTML = expTabHtml(); }
     else if (state.view === 'avail') { el.innerHTML = availabilityHtml(); }
     else if (state.view === 'approve') { el.innerHTML = approvalsHtml(); }
     else {
@@ -7541,7 +7735,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     if (!state.crew.length) return emptyStateHtml('No crew added yet', 'Add your team first, then come back here to see assignments.', 'Add crew member', 'add-first-crew');
     if (!state.myName) {
       if (canManageSchedule()) return '<div class="ros-empty-state"><h3>Pick a team member</h3><p>Choose a name from "Schedule of" above to see exactly what that person sees.</p></div>';
-      return '<div class="ros-empty-state"><h3>We couldn\'t match your account</h3><p>Your login name doesn\'t match anyone in the Team list, so there are no assignments to show. Ask an admin to add you to the team (or adjust the spelling to match your account).</p></div>';
+      return '<div class="ros-empty-state"><h3>Your name is not linked yet</h3><p>Please tell Meraki, so your shoots can show here.</p></div>';
     }
 
     var calls = getAllCalls().filter(function (c) { return dayHasCrew(c.day, state.myName); });
@@ -7549,50 +7743,33 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     var upcoming = calls.filter(function (c) { return c.day.date >= today; }).sort(function (a, b) { return a.day.date.localeCompare(b.day.date) || (a.day.time || '').localeCompare(b.day.time || ''); });
     var past = calls.filter(function (c) { return c.day.date < today; }).sort(function (a, b) { return b.day.date.localeCompare(a.day.date); });
     var live = upcoming.filter(function (c) { return c.event.status !== 'Cancelled'; });
-    var thisWeek = live.filter(function (c) { return daysBetween(today, c.day.date) < 7; }).length;
-
-    var html = '<div class="ros-my-summary">' +
-      '<div><b>' + live.length + '</b><span>upcoming shoot day' + (live.length === 1 ? '' : 's') + '</span></div>' +
-      '<div><b>' + thisWeek + '</b><span>in the next 7 days</span></div>' +
-      '<div><b>' + (live.length ? escapeHtml(relativeDayLabel(live[0].day.date)) : '—') + '</b><span>next shoot</span></div>' +
-    '</div>';
+    var html = '';
     var summaryEnd = html.length;
 
     if (upcoming.length) {
-      html += callCard(upcoming[0], { hero: true, viewerName: state.myName });
-      var rest = upcoming.slice(1);
-      var buckets = [
-        { label: 'Today', test: function (d) { return d === 0; } },
-        { label: 'Tomorrow', test: function (d) { return d === 1; } },
-        { label: 'This week', test: function (d) { return d > 1 && d < 7; } },
-        { label: 'Later', test: function (d) { return d >= 7; } }
-      ];
-      buckets.forEach(function (b) {
-        var list = rest.filter(function (c) { return b.test(daysBetween(today, c.day.date)); });
-        if (!list.length) return;
-        html += '<h2 class="ros-section-label">' + b.label + '<span class="ros-section-count">' + list.length + '</span></h2>' +
-          '<div class="ros-card-grid">' + list.map(function (c) { return callCard(c, { viewerName: state.myName }); }).join('') + '</div>';
-      });
+      html += '<h2 class="mw-h">Your next shoot</h2>' + callCard(upcoming[0], { hero: true, viewerName: state.myName });
+      if (upcoming.length > 1) html += '<h2 class="mw-h">After that <span>Tap a day to see details</span></h2><div class="mw-list">' +
+        upcoming.slice(1).map(function (c) { return callCard(c, { viewerName: state.myName, row: true }); }).join('') + '</div>';
     } else {
-      html += '<div class="ros-empty-state"><h3>Nothing on your schedule</h3><p>You\'re all clear for now. New assignments will show up here.</p></div>';
+      html += '<div class="mw-none"><b>No shoots for you right now</b><span>New work will show here.</span></div>';
     }
     // Recent shoot days the logged-in crew member still needs to mark as done.
     var isSelfView = state.selfName && state.selfName === state.myName;
     var cutoffConfirm = addDaysToIso(today, -REVIEW_WINDOW);
     var selfKey = state.myName.toLowerCase();
     var toConfirm = (isSelfView ? calls : []).filter(function (c) {
-      if (c.event.status === 'Cancelled' || c.day.date > today || c.day.date < cutoffConfirm) return false;
+      if (c.event.status === 'Cancelled' || c.day.date >= today || c.day.date < cutoffConfirm) return false;
       var st = checkState(c.day, selfKey);
       return st === 'pending' || st === 'rejected';
     }).sort(function (a, b) { return b.day.date.localeCompare(a.day.date); });
     if (toConfirm.length) {
-      html = html.slice(0, summaryEnd) + '<div class="ros-confirm-banner"><b>' + toConfirm.length + ' shoot day' + (toConfirm.length === 1 ? '' : 's') + ' to confirm</b><span>Tap “I’ve completed my work” on each so the studio can approve it.</span></div>' +
-        '<div class="ros-card-grid">' + toConfirm.map(function (c) { return callCard(c, { viewerName: state.myName, confirm: true }); }).join('') + '</div>' + html.slice(summaryEnd);
+      html = html.slice(0, summaryEnd) + '<h2 class="mw-h">Is this work finished? <span>Press the button if your part is done</span></h2><div class="mw-list">' +
+        toConfirm.map(function (c) { return callCard(c, { viewerName: state.myName, confirm: true }); }).join('') + '</div>' + html.slice(summaryEnd);
       past = past.filter(function (c) { return toConfirm.indexOf(c) === -1; });
     }
     if (past.length) {
-      html += '<details class="ros-past-section"><summary>Past assignments (' + past.length + ')</summary><div class="ros-card-grid">' +
-        past.map(function (c) { return callCard(c, { muted: true, viewerName: state.myName }); }).join('') + '</div></details>';
+      html += '<details class="ros-past-section"><summary>Finished shoots (' + past.length + ')</summary><div class="mw-list">' +
+        past.map(function (c) { return callCard(c, { muted: true, row: true, viewerName: state.myName }); }).join('') + '</div></details>';
     }
     return html;
   }
@@ -7623,42 +7800,43 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       return '<div class="ros-team-row"><span class="ros-team-role">' + escapeHtml(role) + '</span><span class="ros-team-people">' + people + '</span></div>';
     }).join('');
 
-    var venueHtml = ev.venue
-      ? escapeHtml(ev.venue) + ' <a class="ros-inline-link" href="' + mapsHref(ev.venue) + '" target="_blank" rel="noopener">Open map ↗</a>'
-      : '<span class="ros-cell-empty">Not set</span>';
-    var contactHtml = (ev.contactPerson || ev.contactNumber)
-      ? escapeHtml([ev.contactPerson, ev.contactNumber].filter(Boolean).join(' · ')) +
-        (ev.contactNumber ? ' <a class="ros-inline-link" href="' + telHref(ev.contactNumber) + '">Call</a>' : '')
-      : '';
     var status = ev.status || 'Tentative';
-
-    return '<article class="ros-callsheet' + (opts.hero ? ' ros-callsheet-hero' : '') + (opts.muted ? ' ros-callsheet-muted' : '') + (opts.confirm ? ' ros-callsheet-confirm' : '') + (status === 'Cancelled' ? ' ros-callsheet-cancelled' : '') + '">' +
-      '<div class="ros-callsheet-top"><span class="ros-eyebrow">' + (opts.hero ? 'Next up · ' : '') + escapeHtml(opts.muted ? formatDateShort(day.date) : relativeDayLabel(day.date)) + '</span>' +
-      '<span class="ros-ref-code">' + escapeHtml(ev.refCode || '') + (totalDays > 1 ? ' · Day ' + dayIdx + ' of ' + totalDays : '') + '</span></div>' +
-      '<h3 class="ros-callsheet-title">' + escapeHtml(ev.title || 'Untitled event') + '</h3>' +
-      '<div class="ros-callsheet-tags">' +
-        (day.function ? '<span class="ros-function-pill">' + escapeHtml(day.function) + '</span>' : '') +
-        '<span class="ros-type-badge" style="color:' + tc.fg + ';background:' + tc.bg + ';border-color:' + tc.border + '">' + escapeHtml(ev.eventType || 'Event') + '</span>' +
-        (status === 'Cancelled' ? '<span class="ros-status-badge ros-status-cancelled">Cancelled</span>' : '') +
-      '</div>' +
-      (mine.length ? '<div class="ros-your-role"><span>Your role</span><strong>' + escapeHtml(mine.join(' + ')) + '</strong></div>' : '') +
-      '<dl class="ros-callsheet-data">' +
-        '<div><dt>Date</dt><dd><strong>' + formatDate(day.date) + '</strong></dd></div>' +
-        '<div><dt>Call time</dt><dd>' + (callTime ? '<strong>' + callTime + '</strong>' : '<span class="ros-cell-empty">Not set yet</span>') + '</dd></div>' +
-        '<div><dt>Venue</dt><dd>' + venueHtml + '</dd></div>' +
-        (contactHtml ? '<div><dt>Client</dt><dd>' + contactHtml + '</dd></div>' : '') +
-        (ev.rentalFrom ? '<div><dt>Gear</dt><dd>' + escapeHtml(ev.rentalFrom) + (ev.rentalStatus ? ' · ' + escapeHtml(ev.rentalStatus) : '') + '</dd></div>' : '') +
-      '</dl>' +
-      (teamRows ? '<div class="ros-team-block"><div class="ros-team-head">Team on this day</div>' + teamRows + '</div>' : '') +
-      (ev.notes ? '<p class="ros-callsheet-notes">' + escapeHtml(ev.notes) + '</p>' : '') +
+    var place = placeOf(ev, day);
+    var when = opts.muted ? '' : relativeDayLabel(day.date);
+    var dt = new Date(day.date + 'T00:00:00');
+    var dateText = isNaN(dt) ? 'No date' : dt.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    var mates = [];
+    ROLE_KEYS.forEach(function (role) {
+      namesInRoleValue(day.roles && day.roles[role]).forEach(function (n) {
+        if (n.toLowerCase() === viewerKey) return;
+        var c = crewByName(n), tel = c && c.phone ? telHref(c.phone) : '';
+        mates.push('<li><b>' + escapeHtml(n) + '</b><span>' + escapeHtml(role) + '</span>' + (tel ? '<a class="mw-btn" href="' + tel + '">Call</a>' : '') + '</li>');
+      });
+    });
+    var line = function (label, val) { return '<div class="mw-line"><span>' + label + '</span><div>' + val + '</div></div>'; };
+    var body =
+      (mine.length ? '<div class="mw-role"><span>Your work</span><b>' + escapeHtml(mine.join(' + ')) + '</b></div>' : '') +
+      line('Place', place ? '<b>' + escapeHtml(place) + '</b><a class="mw-btn" href="' + mapsHref(place) + '" target="_blank" rel="noopener">Open map</a>' : '<em>Not decided yet</em>') +
+      line('Reach by', callTime ? '<b>' + callTime + '</b>' : '<em>Not decided yet</em>') +
+      (ev.contactPerson || ev.contactNumber ? line('Client', '<b>' + escapeHtml(ev.contactPerson || ev.contactNumber) + '</b>' + (ev.contactNumber ? '<a class="mw-btn" href="' + telHref(ev.contactNumber) + '">Call</a>' : '')) : '') +
+      (ev.rentalFrom ? line('Rented gear', escapeHtml(ev.rentalFrom)) : '') +
+      (mates.length ? '<div class="mw-mates"><span>Working with you</span><ul>' + mates.join('') + '</ul></div>' : '') +
+      (ev.notes ? '<p class="mw-note">' + escapeHtml(ev.notes) + '</p>' : '') +
+      expBlock(ev, day) +
       selfCheckHtml(ev, day, opts.viewerName) +
-      '<div class="ros-callsheet-footer"><span class="ros-status-badge ros-status-' + status.toLowerCase() + '">' + escapeHtml(status) + '</span>' +
-      '<div class="ros-callsheet-actions">' +
-        (opts.muted ? '' : '<a class="ros-wa-btn" href="' + whatsappHref(ev, day) + '" target="_blank" rel="noopener">Share on WhatsApp</a>') +
-        (canManageSchedule() ?
-          '<button type="button" class="ros-link-btn" data-action="edit-event" data-id="' + ev.id + '">Edit</button>' +
-          '<button type="button" class="ros-link-btn ros-link-danger" data-action="delete-event" data-id="' + ev.id + '">Remove</button>' : '') +
-      '</div></div></article>';
+      (canManageSchedule() ? '<div class="mw-acts"><a class="mw-btn" href="' + whatsappHref(ev, day) + '" target="_blank" rel="noopener">Share on WhatsApp</a>' +
+        '<button type="button" class="mw-btn" data-action="edit-event" data-id="' + ev.id + '">Edit</button></div>' : '');
+    var flag = status === 'Cancelled' ? '<i class="mw-flag bad">Cancelled</i>' : (status === 'Tentative' ? '<i class="mw-flag">Not confirmed yet</i>' : '');
+    var name = '<strong>' + escapeHtml(ev.title || 'Shoot') + '</strong>' + (day.function ? '<small>' + escapeHtml(day.function) + '</small>' : '');
+    if (opts.confirm) {
+      return '<div class="mw-done"><div class="mw-name">' + name + '<small>' + escapeHtml(dateText) + (mine.length ? ' \u00b7 ' + escapeHtml(mine.join(' + ')) : '') + '</small></div>' + expBlock(ev, day) + selfCheckHtml(ev, day, opts.viewerName) + '</div>';
+    }
+    if (opts.row) {
+      return '<details class="mw-row"><summary><div class="mw-date"><b>' + (isNaN(dt) ? '?' : dt.getDate()) + '</b><i>' + (isNaN(dt) ? '' : dt.toLocaleDateString('en-IN', { month: 'short' })) + '</i></div>' +
+        '<div class="mw-name">' + name + (mine.length ? '<small class="mw-mine">' + escapeHtml(mine.join(' + ')) + '</small>' : '') + flag + '</div></summary><div class="mw-body">' + body + '</div></details>';
+    }
+    return '<article class="mw-card' + (status === 'Cancelled' ? ' is-off' : '') + '"><div class="mw-top"><b>' + escapeHtml(when || dateText) + '</b>' + (when ? '<span>' + escapeHtml(dateText) + '</span>' : '') + '</div>' +
+      '<div class="mw-body"><div class="mw-name big">' + name + flag + '</div>' + body + '</div></article>';
   }
 
   /* ---------- Availability (who's free / booked, next 2 weeks) ---------- */
@@ -7918,7 +8096,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
         '<div class="ros-dc-head">' +
           '<div class="ros-dc-tile"><span>' + escapeHtml(tileWd) + '</span><b>' + tileDay + '</b><em>' + tileMon + '</em></div>' +
           '<div class="ros-dc-title"><strong>' + escapeHtml(day.function || ('Day ' + (idx + 1))) + '</strong>' +
-            '<span>Day ' + (idx + 1) + (callTime ? ' · Call ' + callTime : '') + '</span></div>' +
+            '<span>Day ' + (idx + 1) + (callTime ? ' · Call ' + callTime : '') + (placeOf(ev, day) ? ' · ' + escapeHtml(placeOf(ev, day)) : '') + '</span></div>' +
           '<span class="ros-dc-count" title="People on this day">' + crewTotal + ' crew</span>' +
         '</div>' + clash +
         '<div class="ros-dc-body">' + roleRows + '</div>' +
@@ -7977,7 +8155,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
           '<div class="ros-evt-sum-sub">' +
             '<span class="ros-when-chip ' + timing.cls + '">' + escapeHtml(timing.label) + '</span>' +
             '<strong>' + escapeHtml(whenLabel) + '</strong>' +
-            (ev.venue ? '<span class="ros-evt-venue">📍 ' + escapeHtml(ev.venue) + '</span>' : '') +
+            (allPlaces(ev) ? '<span class="ros-evt-venue">📍 ' + escapeHtml(allPlaces(ev)) + '</span>' : '') +
             (otherCount ? '<span class="ros-evt-other">+' + otherCount + ' in another month</span>' : '') +
           '</div>' +
           timeline +
@@ -8016,8 +8194,8 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
         var copiedLine = ev.dataCopied
           ? '<div class="ros-meta-item"><dt>Data copied</dt><dd>' + escapeHtml(ev.dataCopied.by || '') + (ev.dataCopied.to ? ' \u2192 ' + escapeHtml(ev.dataCopied.to) : '') + (ev.dataCopied.on ? ' \u00b7 ' + escapeHtml(formatDateShort(ev.dataCopied.on)) : '') + '</dd></div>'
           : '';
-        var venueLine = ev.venue
-          ? '<div class="ros-meta-item"><dt>Venue</dt><dd>' + escapeHtml(ev.venue) + '</dd></div>'
+        var venueLine = allPlaces(ev)
+          ? '<div class="ros-meta-item"><dt>Venue</dt><dd>' + escapeHtml(allPlaces(ev)) + '</dd></div>'
           : '';
         var meta = venueLine + albumLine + copiedLine;
         return meta ? '<dl class="ros-event-block-meta">' + meta + '</dl>' : '';
@@ -8117,6 +8295,7 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
       '<input type="text" class="ros-day-function" list="functionSuggestions" placeholder="Function (Haldi, Sangeet…)" value="' + escapeHtml(day.function || '') + '">' +
       '<button type="button" class="ros-day-remove" aria-label="Remove day">×</button>' +
       '</div>' +
+      '<input type="text" class="ros-day-venue" placeholder="Place for this day (only if different from the main venue)" value="' + escapeHtml(day.venue || '') + '">' +
       '<div class="ros-day-free"></div>' +
       '<div class="ros-day-roles">' + rolesHtml + '</div>' +
       '<div class="ros-day-row-tools"><button type="button" class="ros-link-btn ros-copy-all">Copy this crew to all other days</button></div>' +
@@ -8385,7 +8564,10 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
         var inp = row.querySelector('.ros-role-input[data-role="' + role + '"]');
         roles[role] = inp ? inp.value.trim() : '';
       });
-      days.push({ date: date, time: time, function: func, roles: roles });
+      var rec = { date: date, time: time, function: func, roles: roles };
+      var place = row.querySelector('.ros-day-venue').value.trim();
+      if (place) rec.venue = place;
+      days.push(rec);
     });
     return days;
   }
@@ -8506,17 +8688,22 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     L.push('Your schedule for *' + (ev.title || 'the shoot') + '*:');
     L.push('');
     mine.forEach(function (m) {
-      L.push('\ud83d\udcc5 ' + formatDate(m.day.date) + (m.day.function ? ' \u2014 ' + m.day.function : '') + (m.day.time ? ' \u00b7 Call time ' + formatTime(m.day.time) : ''));
-      L.push('    Role: ' + m.roles.join(', '));
+      var place = placeOf(ev, m.day);
+      L.push('\ud83d\udcc5 *' + formatDate(m.day.date) + '*' + (m.day.function ? ' \u2014 ' + m.day.function : ''));
+      if (m.day.time) L.push('\u23f0 Reach by ' + formatTime(m.day.time));
+      L.push('\ud83c\udfa5 Your work: ' + m.roles.join(', '));
+      if (place) L.push('\ud83d\udccd ' + place + ': ' + mapsHref(place));
+      L.push('');
     });
-    if (ev.venue) { L.push(''); L.push('\ud83d\udccd ' + ev.venue + '\n' + mapsHref(ev.venue)); }
+    if (L[L.length - 1] === '') L.pop();
     L.push(''); L.push('Please reply \"OK\" to confirm. Thank you! \u2014 Meraki We Capture Memories');
     return L.join('\n');
   }
   function openCrewMsgDialog(id) {
     var ev = state.events.find(function (x) { return x.id === id; }); if (!ev) return;
     var people = {}, order = [];
-    (ev.days || []).forEach(function (day) {
+    var ahead = (ev.days || []).filter(function (d) { return d.date >= todayStr(); });
+    (ahead.length ? ahead : (ev.days || [])).forEach(function (day) {
       ROLE_KEYS.forEach(function (role) {
         namesInRoleValue(day.roles && day.roles[role]).forEach(function (n) {
           var k = n.toLowerCase();
@@ -8812,6 +8999,9 @@ document.getElementById('groupBy').addEventListener('change', () => renderTable(
     // this person's login name doesn't match any crew entry yet.
     var loginName = (currentUser && (currentUser.name || currentUser.email || '')) || '';
     var loginFirst = loginName.split(/[ @]/)[0].trim().toLowerCase();
+    // Logins whose name is spelt differently from the crew list.
+    var SAME_PERSON = { sewaram: 'sewak', vikash: 'vikas' };
+    if (SAME_PERSON[loginFirst] && !state.crew.some(function (c) { return c.name.trim().toLowerCase().indexOf(loginFirst) === 0; })) loginFirst = SAME_PERSON[loginFirst];
     var match = state.crew.find(function (c) {
       return c.name.trim().toLowerCase() === loginFirst || c.name.trim().toLowerCase().indexOf(loginFirst) === 0;
     });
@@ -9558,6 +9748,8 @@ function refreshDashAttention(){
       const late = data.events.filter(isLateDelivery).length, nod = data.events.filter(e => !e.eventDate && e.status !== 'Delivered' && e.status !== 'Raw Deleted').length;
       if(late){ n++; h += line(late + ' ledger entries past delivery date', 'Already delivered? Select them together and mark them in one go.', '<button type="button" class="wk-b" data-wk="late">Update</button>'); }
       if(nod){ n++; h += line(nod + ' old entries still “In Editing”', 'They have no date, so the app cannot tell what is really pending.', '<button type="button" class="wk-b" data-wk="nodate">Clean up</button>'); }
+      const ow = EXP.rows.filter(expOwed); expLoad(false);
+      if(ow.length){ n++; h += line('Pay back the team: ' + inr(expSum(ow)), esc([...new Set(ow.map(x => x.spent_by))].slice(0,4).join(', ')) + ' spent their own money on shoots.', '<button type="button" class="wk-b" data-wk="exp">See expenses</button>'); }
       const np = (dashRoster.crew || []).filter(c => !trim(c.phone)).length;
       if(np){ n++; h += line('Crew phone numbers missing: ' + np + ' of ' + dashRoster.crew.length, 'Add them once and “Message crew” opens the right WhatsApp chat.', '<button type="button" class="wk-b" data-wk="phones">Add numbers</button>'); }
     }
@@ -9670,6 +9862,7 @@ function refreshDashAttention(){
     else if(a === 'late') ledger('__late');
     else if(a === 'nodate') ledger('__nodate');
     else if(a === 'phones') phones();
+    else if(a === 'exp'){ switchView('schedule'); state.view = 'exp'; document.querySelectorAll('.ros-tab-btn').forEach(t => t.classList.toggle('ros-active', t.dataset.view === 'exp')); if(rosInitialized){ updatePrimaryActionButton(); renderContent(); } }
   });
 
   /* ---------- Ledger: change many entries together ---------- */
