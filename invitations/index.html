@@ -8,8 +8,10 @@
 <meta property="og:image" content="https://merakicrew.com/invitations/v/purwa-shantanu-hindi.jpg">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
 <style>
+@font-face{font-family:"Rozha One";src:url(f/rozha.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mukta;src:url(f/mukta400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(f/mukta600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--bg:#560d29;--deep:#3c071b;--ink:#fff3e4;--soft:#f0cdbf;--gold:#ffb52e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",sans-serif;overflow-x:clip}
@@ -42,8 +44,7 @@ h1{font-size:clamp(34px,6vw,52px);margin:20px 0 8px}
 .card strong{display:block;font-size:17px;line-height:1.25;margin:3px 0}
 .card em{display:block;font-style:normal;font-size:15px;line-height:1.35;color:var(--soft)}
 @media(max-width:699px){.card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:center}}
-@media(min-width:700px){#list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}}
-@media(min-width:1000px){#list{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}}
+@media(min-width:700px){#list{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(14px,2vw,26px)}}
 </style>
 <main class="band"><div class="in" id="list"></div></main>
 <style>
@@ -88,7 +89,9 @@ const S=[
  ["purwa-shantanu-hindi","3D cartoon couple","Cartoon bride and groom celebrating each function","Hindi, 1 min 32 sec"],
  ["purwa-shantanu-english","Reception and save the date","Short and simple, with the couple’s initials","English, 46 sec"],
  ["vishal-rashmi","Soft illustrated","Light colours and clean, minimal artwork","English, 1 min 5 sec"],
- ["anjali-shankar","Shiv Shakti","Lord Shiva and Maa Parvati artwork for a devotional theme","Hindi and English, 57 sec"]];
+ ["anjali-shankar","Shiv Shakti","Lord Shiva and Maa Parvati artwork for a devotional theme","Hindi and English, 57 sec"],
+ ["shraddha-anurag","Royal garden","Green garden scenes with peacocks and an illustrated couple","English, 1 min 39 sec"],
+ ["sukant-purvi","Siya Ram","Ram and Sita artwork, with a new scene for each function","Hindi and English, 1 min 12 sec"]];
 const $=i=>document.getElementById(i),vid=$("vid"),dlg=$("dlg"),msg=$("msg");
 let cur=0,blob=null,tried=false;
 $("list").innerHTML=S.map((s,i)=>`<button class="card" id="s${i+1}" data-i="${i}" aria-label="Watch sample ${i+1}, ${s[1]}"><span class="pic"><img src="v/${s[0]}.jpg" alt="Cover of sample ${i+1}"><i></i></span><span><b>Sample ${i+1}</b><strong>${s[1]}</strong><em>${s[2]}</em><em>${s[3]}</em></span></button>`).join("");
